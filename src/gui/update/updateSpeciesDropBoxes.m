@@ -6,20 +6,20 @@ speciesBoxes= {'SpeciestoShowListBoxMargFSP',...
     'SpeciesForSensPlot'};
 
 species = app.SSITModel.species;
-speciesStochastic = setdiff(species,app.SSITModel.hybridOptions.upstreamODEs);
+speciesStochastic = setdiff(species,app.SSITModel.hybridOptions.upstreamODEs,'stable');
 
 if ~isempty(app.SSITModel.pdoOptions)&&isfield(app.SSITModel.pdoOptions,'PDO')&&~isempty(app.SSITModel.pdoOptions.PDO)
     if ~isfield(app.SSITModel.pdoOptions,'unobservedSpecies')
         observedSpecies = speciesStochastic;
         app.SSITModel.pdoOptions.unobservedSpecies = [];
     else
-        observedSpecies = setdiff(speciesStochastic,app.SSITModel.pdoOptions.unobservedSpecies);
+        observedSpecies = setdiff(speciesStochastic,app.SSITModel.pdoOptions.unobservedSpecies,'stable');
     end
     for i = 1:length(speciesBoxes)
         app.(speciesBoxes{i}).Items = ...
         [speciesStochastic;cellfun(@(s)[s ' (distorted)'], observedSpecies, 'UniformOutput', false)];
     end
-    app.SpeciesDropDown.Items = setdiff(speciesStochastic,app.SSITModel.pdoOptions.unobservedSpecies);
+    app.SpeciesDropDown.Items = setdiff(speciesStochastic,app.SSITModel.pdoOptions.unobservedSpecies,'stable');
     app.SpeciesDropDown.Visible = true;
     app.SolutionTimeDropDown.Visible = true;
     app.SetDistortionParametersButton.Enable = true;
@@ -43,7 +43,7 @@ speciesBoxes = {'SpeciestoShowListBox'};
 species = app.SSITModel.species;
 
 if ~isempty(app.SSITModel.pdoOptions)&&isfield(app.SSITModel.pdoOptions,'PDO')&&~isempty(app.SSITModel.pdoOptions.PDO)
-    speciesDistorted = setdiff(setdiff(species,app.SSITModel.pdoOptions.unobservedSpecies),app.SSITModel.hybridOptions.upstreamODEs);
+    speciesDistorted = setdiff(setdiff(species,app.SSITModel.pdoOptions.unobservedSpecies,'stable'),app.SSITModel.hybridOptions.upstreamODEs,'stable');
 else
     speciesDistorted = {};
 end
@@ -86,7 +86,7 @@ speciesBoxes = {'ObservableSpeciesListBox',...
     'ObservableSpeciesListBox_2'};
 for i = 1:length(speciesBoxes)
     app.(speciesBoxes{i}).Items = speciesStochastic;
-    app.(speciesBoxes{i}).Value = setdiff(speciesStochastic,app.SSITModel.hybridOptions.upstreamODEs);
+    app.(speciesBoxes{i}).Value = setdiff(speciesStochastic,app.SSITModel.hybridOptions.upstreamODEs,'stable');
 end
 
 %% Species boxes that should have no selections

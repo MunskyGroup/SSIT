@@ -13,7 +13,7 @@ if strcmp(app.DistortionTypeDropDown.Value,'None')
     cla(app.PDO_Axis2);app.PDO_Axis2.Visible = false;
 
 else
-    speciesStochastic = setdiff(app.SSITModel.species,app.SSITModel.hybridOptions.upstreamODEs);
+    speciesStochastic = setdiff(app.SSITModel.species,app.SSITModel.hybridOptions.upstreamODEs,'stable');
  
     app.FIMTabOutputs.PDOProperties = ssit.parest.propsStorage;
     app.SetDistortionParametersButton.Enable = 1;

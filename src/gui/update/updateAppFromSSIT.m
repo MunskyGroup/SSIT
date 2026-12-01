@@ -147,9 +147,9 @@ updateSpeciesDropBoxes
 if ~isempty(app.SSITModel.pdoOptions)&&isfield(app.SSITModel.pdoOptions,'type')
     app.DistortionTypeDropDown.Value = app.SSITModel.pdoOptions.type;
     app.ObservableSpeciesListBox.Value = ...
-        setdiff(app.ObservableSpeciesListBox.Items,app.SSITModel.pdoOptions.unobservedSpecies);
+        setdiff(app.ObservableSpeciesListBox.Items,app.SSITModel.pdoOptions.unobservedSpecies,'stable');
     app.ObservableSpeciesListBox_2.Value = ...
-        setdiff(app.ObservableSpeciesListBox.Items,app.SSITModel.pdoOptions.unobservedSpecies);
+        setdiff(app.ObservableSpeciesListBox.Items,app.SSITModel.pdoOptions.unobservedSpecies,'stable');
     if ~isempty(app.SSITModel.pdoOptions.PDO)
         app.ShowDistortionPlotButton.Enable = true;
     end

@@ -16,7 +16,7 @@ for iSpecies = 1:nSpecies
         legends=[legends char(app.SpeciestoShowListBoxMeans.Items{iSpecies})];
     end
 end
-speciesStochastic = setdiff(app.SSITModel.species,app.SSITModel.hybridOptions.upstreamODEs);
+speciesStochastic = setdiff(app.SSITModel.species,app.SSITModel.hybridOptions.upstreamODEs,'stable');
 
 Nd = app.SSITModel.Solutions.fsp{1}.p.dim;
 mdist = cell(length(T_array),nSpecies);
@@ -85,7 +85,7 @@ if app.FspMeanVarShowOdeCheckBox.Value == 1
         [~,~,app.SSITModel] = app.SSITModel.solve;
         app.SSITModel.solutionScheme = currentSolnScheme;
     end
-    [~,iA] = intersect(app.SSITModel.species,speciesStochastic);
+    [~,iA] = intersect(app.SSITModel.species,speciesStochastic,'stable');
     odeSolns = app.SSITModel.Solutions.ode(:,iA);
 end
 

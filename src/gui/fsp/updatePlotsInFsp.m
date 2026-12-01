@@ -31,7 +31,7 @@ for iSpecies = 1:nSpecies
     end
 end
 
-speciesStochastic = setdiff(app.SSITModel.species,app.SSITModel.hybridOptions.upstreamODEs);
+speciesStochastic = setdiff(app.SSITModel.species,app.SSITModel.hybridOptions.upstreamODEs,'stable');
 
 % If needed compute distorted distributions.
 if isfield(app.SSITModel.pdoOptions,'PDO')&&max(species2Plot)>length(speciesStochastic)

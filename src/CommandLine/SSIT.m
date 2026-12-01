@@ -2885,7 +2885,7 @@ classdef SSIT
 
                         distortedMode = true;
 
-                        [speciesStochastic,iA] = setdiff(obj.species,obj.hybridOptions.upstreamODEs);
+                        [speciesStochastic,iA] = setdiff(obj.species,obj.hybridOptions.upstreamODEs,'stable');
 
                         Solution.trajsDistorted = zeros(length(speciesStochastic),...
                             length(obj.tSpan),nSims);% Creates an empty Trajectories matrix from the size of the time array and number of simulations
@@ -3211,13 +3211,13 @@ classdef SSIT
             if isempty(species2save)
                 if obj.useHybrid
                     species2save = setdiff(...
-                        obj.species, obj.hybridOptions.upstreamODEs);
+                        obj.species, obj.hybridOptions.upstreamODEs, 'stable');
                 else
                     species2save = obj.species;
                 end
             end            
             if obj.useHybrid
-                stochSpecies = setdiff(obj.species,obj.hybridOptions.upstreamODEs);
+                stochSpecies = setdiff(obj.species,obj.hybridOptions.upstreamODEs,'stable');
                 indsSpecies2save = find(contains(stochSpecies,species2save));
             else
                 indsSpecies2save = find(contains(obj.species,species2save));
@@ -3340,7 +3340,7 @@ classdef SSIT
             end
 
             if ~isempty(opts.observed)
-                obj.pdoOptions.unobservedSpecies = setdiff(obj.species,opts.observed);
+                obj.pdoOptions.unobservedSpecies = setdiff(obj.species,opts.observed,'stable');
             end
 
             % Determine which parameters sensitivities correspond to
@@ -3595,14 +3595,14 @@ classdef SSIT
 
             if isempty(opts.observableSpecies)
                 if ~isempty(obj.pdoOptions.unobservedSpecies)
-                    opts.observableSpecies = setdiff(obj.species,obj.pdoOptions.unobservedSpecies);
+                    opts.observableSpecies = setdiff(obj.species,obj.pdoOptions.unobservedSpecies,'stable');
                     disp('Opservable species not specified -- using unobservable species saved in PDO')
                 else
                     opts.observableSpecies = obj.species;
                     disp('Opservable species not specified -- assuming complete observations')
                 end
             else
-                obj.pdoOptions.unobservedSpecies = setdiff(obj.species,opts.observableSpecies);
+                obj.pdoOptions.unobservedSpecies = setdiff(obj.species,opts.observableSpecies,'stable');
             end
 
             if isempty(opts.freePars)
@@ -4659,7 +4659,7 @@ classdef SSIT
                 nSims = 100; % Number of simulations at which to calculate log(L)
             end
 
-            species2save = setdiff(obj.species,[obj.hybridOptions.upstreamODEs,obj.pdoOptions.unobservedSpecies]);
+            species2save = setdiff(obj.species,[obj.hybridOptions.upstreamODEs,obj.pdoOptions.unobservedSpecies],'stable');
 
             logLSpreadVector = zeros(nSims,1);
             objTMP = obj;
@@ -7693,7 +7693,7 @@ end
         
             % ----- Apply PDO if requested -----
             if opts.includePDO&&~isempty(obj.pdoOptions.PDO)
-                [~,indsObserved] = setdiff(obj.species,obj.pdoOptions.unobservedSpecies);
+                [~,indsObserved] = setdiff(obj.species,obj.pdoOptions.unobservedSpecies,'stable');
                 [~,indsUnObserved] = setdiff([1:length(obj.species)],indsObserved);
                 for iT = length(solution.fsp):-1:1
                     p = solution.fsp{iT}.p.sumOver(indsUnObserved);

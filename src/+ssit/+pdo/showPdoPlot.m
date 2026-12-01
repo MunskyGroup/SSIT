@@ -25,7 +25,7 @@ end
 maxNum = app.SSITModel.Solutions.fsp{iTime}.p.data.size;
 kSp = 0;
 
-speciesStochastic = setdiff(app.SSITModel.species,app.SSITModel.hybridOptions.upstreamODEs);
+speciesStochastic = setdiff(app.SSITModel.species,app.SSITModel.hybridOptions.upstreamODEs,'stable');
 
 
 for iS = 1:length(speciesStochastic)

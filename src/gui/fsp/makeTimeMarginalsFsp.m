@@ -17,7 +17,7 @@ for iSpecies = 1:nSpecies
     end
 end
 
-speciesStochastic = setdiff(app.SSITModel.species,app.SSITModel.hybridOptions.upstreamODEs);
+speciesStochastic = setdiff(app.SSITModel.species,app.SSITModel.hybridOptions.upstreamODEs,'stable');
 
 % Compute the marginal distributions at all times and for all species.
 Nd = app.SSITModel.Solutions.fsp{1}.p.dim;

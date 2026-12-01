@@ -10,7 +10,7 @@ end
 
 samples = app.SSITModel.Solutions.trajs;
 if isfield(app.SSITModel.Solutions,'trajsDistorted')
-    speciesStochastic = setdiff(app.SSITModel.species,app.SSITModel.hybridOptions.upstreamODEs);
+    speciesStochastic = setdiff(app.SSITModel.species,app.SSITModel.hybridOptions.upstreamODEs,'stable');
     for iSp = 1:length(speciesStochastic)
         if ~max(strcmpi(app.SSITModel.pdoOptions.unobservedSpecies,speciesStochastic{iSp}))
             samples(end+1,:,:) = app.SSITModel.Solutions.trajsDistorted(iSp,:,:);

@@ -3,7 +3,7 @@ function [] = createNewConstraint(app)
 % the GUI
 TMP = app.FspConstraintTable.Data;
 
-speciesStochastic = setdiff(app.SSITModel.species,app.SSITModel.hybridOptions.upstreamODEs);
+speciesStochastic = setdiff(app.SSITModel.species,app.SSITModel.hybridOptions.upstreamODEs,'stable');
 nSpecies = length(speciesStochastic);
            
 tmp = ['(',speciesStochastic{1},'-3)'];
