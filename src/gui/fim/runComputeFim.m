@@ -24,7 +24,7 @@ Nd = size(app.SSITModel.species,1);
 indsUnobserved=[];
 indsObserved=[];
 for i=1:Nd
-    if ~contains(app.ObservableSpeciesListBox.Value,app.SSITModel.species{i})
+    if ~ismember(app.SSITModel.species{i},app.ObservableSpeciesListBox.Value)
         indsUnobserved=[indsUnobserved,i];
     else
         indsObserved=[indsObserved,i];

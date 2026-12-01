@@ -32,15 +32,15 @@ else
 end
 
 %% Determine which columns of data correspond to which species.
-app.DataLoadingAndFittingTabOutputs.fittingOptions.indices_of_species(1) = find(contains(app.ParEstX1DropDown.Items,app.ParEstX1DropDown.Value));
+app.DataLoadingAndFittingTabOutputs.fittingOptions.indices_of_species(1) = find(strcmp(app.ParEstX1DropDown.Items,app.ParEstX1DropDown.Value));
 if app.ParEstX1CheckBox.Value==0||strcmp(app.ParEstX1DropDown.Value,'ignore')
     app.DataLoadingAndFittingTabOutputs.fittingOptions.indices_of_species(1)=0;
 end
-app.DataLoadingAndFittingTabOutputs.fittingOptions.indices_of_species(2) = find(contains(app.ParEstX1DropDown.Items,app.ParEstX2DropDown.Value));
+app.DataLoadingAndFittingTabOutputs.fittingOptions.indices_of_species(2) = find(strcmp(app.ParEstX1DropDown.Items,app.ParEstX2DropDown.Value));
 if app.ParEstX2CheckBox.Value==0||strcmp(app.ParEstX2DropDown.Value,'ignore')
     app.DataLoadingAndFittingTabOutputs.fittingOptions.indices_of_species(2)=0;
 end
-app.DataLoadingAndFittingTabOutputs.fittingOptions.indices_of_species(3) = find(contains(app.ParEstX1DropDown.Items,app.ParEstX3DropDown.Value));
+app.DataLoadingAndFittingTabOutputs.fittingOptions.indices_of_species(3) = find(strcmp(app.ParEstX1DropDown.Items,app.ParEstX3DropDown.Value));
 if app.ParEstX3CheckBox.Value==0||strcmp(app.ParEstX3DropDown.Value,'ignore')
     app.DataLoadingAndFittingTabOutputs.fittingOptions.indices_of_species(3)=0;
 end

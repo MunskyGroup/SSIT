@@ -22,7 +22,7 @@ end
 
 for speciesIdx = 1:numberOfSpecies
     curModelSpecies = string(species{speciesIdx, 1});
-    if ~isempty(model) & ~any(contains(model.species, curModelSpecies))
+    if ~isempty(model) & ~any(strcmp(model.species, curModelSpecies))
         error("Could not find linked species " + curModelSpecies + ...
             " in the existing model species: " + ...
             join(string(model.species), ", "))

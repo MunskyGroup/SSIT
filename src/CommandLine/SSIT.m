@@ -2044,14 +2044,14 @@ classdef SSIT
             nSpecies = length(obj.species);
             nStates = size(fspVector.p.data.subs,1);
             if obj.useHybrid
-                jStochastic = find(~contains(obj.species,obj.hybridOptions.upstreamODEs));
-                jUpstreamODE = find(contains(obj.species,obj.hybridOptions.upstreamODEs));
+                jStochastic = find(~ismember(obj.species,obj.hybridOptions.upstreamODEs));
+                jUpstreamODE = find(ismember(obj.species,obj.hybridOptions.upstreamODEs));
                 nUpstream = length(obj.hybridOptions.upstreamODEs);
                 upStreamInit = [fspVector.upstreamODEs,zeros(nUpstream,nStates-1)];
             elseif ~isempty(fspVector.upstreamODEs)
                 upStreamInit = repmat(fspVector.upstreamODEs,1,nStates);
-                jStochastic = find(~contains(obj.species,obj.hybridOptions.upstreamODEs));
-                jUpstreamODE = find(contains(obj.species,obj.hybridOptions.upstreamODEs));
+                jStochastic = find(~ismember(obj.species,obj.hybridOptions.upstreamODEs));
+                jUpstreamODE = find(ismember(obj.species,obj.hybridOptions.upstreamODEs));
             else
                 upStreamInit = [];
                 jStochastic = [1:nSpecies];
@@ -2111,7 +2111,7 @@ classdef SSIT
             indsObserved = [];
             for i = 1:Nd
                 if ~isempty(obj.pdoOptions.unobservedSpecies) && ...
-                        max(contains(obj.pdoOptions.unobservedSpecies,speciesStochastic{i}))
+                        ismember(speciesStochastic{i},obj.pdoOptions.unobservedSpecies)
                     indsUnobserved = [indsUnobserved,i];
                 else
                     indsObserved = [indsObserved,i];
@@ -2369,7 +2369,7 @@ classdef SSIT
             disp('Species:')
             for i = 1:nS
                 if ~isempty(obj.hybridOptions.upstreamODEs) && ...
-                        max(contains(obj.hybridOptions.upstreamODEs,obj.species{i}))
+                        ismember(obj.species{i},obj.hybridOptions.upstreamODEs)
                     disp(['     ',obj.species{i},'; IC = ', ...
                           num2str(obj.initialCondition(i)), ';  upstream ODE']);
                 else
@@ -3218,9 +3218,9 @@ classdef SSIT
             end            
             if obj.useHybrid
                 stochSpecies = setdiff(obj.species,obj.hybridOptions.upstreamODEs,'stable');
-                indsSpecies2save = find(contains(stochSpecies,species2save));
+                indsSpecies2save = find(ismember(stochSpecies,species2save));
             else
-                indsSpecies2save = find(contains(obj.species,species2save));
+                indsSpecies2save = find(ismember(obj.species,species2save));
             end
 
             nSpSave = length(species2save);
@@ -3425,7 +3425,7 @@ classdef SSIT
                 indsUnobserved=[];
                 indsObserved=[];
                 for i=1:Nd
-                    if ~isempty(obj.pdoOptions.unobservedSpecies)&&max(contains(obj.pdoOptions.unobservedSpecies,speciesStochastic{i}))
+                    if ~isempty(obj.pdoOptions.unobservedSpecies)&&ismember(speciesStochastic{i},obj.pdoOptions.unobservedSpecies)
                         indsUnobserved=[indsUnobserved,i];
                     else
                         indsObserved=[indsObserved,i];
@@ -4440,9 +4440,9 @@ classdef SSIT
             Nd = length(speciesStochastic);
             for i=Nd:-1:1
                 try
-                    indsPlots(i) = max(contains(...
-                        obj.dataSet.linkedSpecies.keys(), ...
-                        speciesStochastic(i)));
+                    indsPlots(i) = ismember(...
+                        speciesStochastic(i), ...
+                        obj.dataSet.linkedSpecies.keys());
                 catch
                     indsPlots(i) = max(strcmp(...
                         obj.dataSet.linkedSpecies(:,1), ...
@@ -4992,7 +4992,21 @@ classdef SSIT
             if isempty(obj.pdoOptions.PDO)
                 ssaTrajs = solutions.trajs(Jspecies,Jtime,:);
             else
-                ssaTrajs = solutions.trajsDistorted(Jspecies,Jtime,:);
+                % trajsDistorted rows follow the stochastic species only
+                % (upstream ODE species are excluded), so map the linked
+                % model species into that ordering.
+                if obj.useHybrid && isfield(obj.hybridOptions,'upstreamODEs')
+                    speciesStoch = setdiff(obj.species,obj.hybridOptions.upstreamODEs,'stable');
+                else
+                    speciesStoch = obj.species;
+                end
+                [isStoch,JspeciesStoch] = ismember(obj.species(Jspecies),speciesStoch);
+                if ~all(isStoch)
+                    error('SSIT:ssaLikelihood:upstreamLinked', ...
+                        'Linked species %s are upstream ODE species and have no distorted SSA trajectories.', ...
+                        strjoin(obj.species(Jspecies(~isStoch)),', '));
+                end
+                ssaTrajs = solutions.trajsDistorted(JspeciesStoch,Jtime,:);
             end
 
             % --- Step 3: Build per-species, per-time marginals ---

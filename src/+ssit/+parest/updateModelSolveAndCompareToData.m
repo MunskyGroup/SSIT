@@ -30,7 +30,7 @@ app = ssit.pdo.generatePDO(app);
 T_array = unique(eval(app.FspPrintTimesField.Value));
 Nd = solutions{1}.p.dim;
 for i=1:Nd
-    indsPlots(i) = max(contains(app.SpeciesForFitPlot.Value,app.SpeciesForFitPlot.Items{i}));
+    indsPlots(i) = ismember(app.SpeciesForFitPlot.Items{i},app.SpeciesForFitPlot.Value);
 end
 
 indsUnobserved = setdiff([1:Nd],find(indsPlots));

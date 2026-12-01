@@ -162,8 +162,8 @@ end
 % If it is a hybrid model, construct the deterministic and stochastic
 % stoichiometry vectors.
 if useHybrid
-    jStochastic = find(~contains(speciesNames,hybridOptions.upstreamODEs));
-    jUpstreamODE = find(contains(speciesNames,hybridOptions.upstreamODEs));
+    jStochastic = find(~ismember(speciesNames,hybridOptions.upstreamODEs));
+    jUpstreamODE = find(ismember(speciesNames,hybridOptions.upstreamODEs));
     odeStoichs = stoichMatrix(jUpstreamODE,:);
     stoichMatrix = stoichMatrix(jStochastic,:);
     initODEs = initStates(jUpstreamODE,1);

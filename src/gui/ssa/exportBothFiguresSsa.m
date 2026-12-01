@@ -21,7 +21,7 @@ if trajs
     legs = {};
     for isim = 1:Nsim
         for jSpec = 1:size(samples,1)
-            if any(contains(app.SpeciestoShowListBox.Value,app.SSITModel.species{jSpec}))
+            if ismember(app.SSITModel.species{jSpec},app.SpeciestoShowListBox.Value)
                 plot(T_array,samples(jSpec,:,isim),cols{jSpec}); hold('on');
                 if isim==1
                     legs{end+1} = app.SSITModel.species{jSpec};
@@ -47,7 +47,7 @@ if hists
         hold('off');
         legs = {};
         for jSpec = 1:size(samples,1)
-            if any(contains(app.SpeciestoShowListBox.Value,app.SSITModel.species{jSpec}))
+            if ismember(app.SSITModel.species{jSpec},app.SpeciestoShowListBox.Value)
                 if max(samples(1,j,:))<=Nbin
                     x = [0:max(samples(jSpec,j,:))];
                 else

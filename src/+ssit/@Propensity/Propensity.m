@@ -204,8 +204,8 @@ classdef Propensity
             %
 
             if ~isempty(upstreamODEs)
-                jStochastic = find(~contains(species,upstreamODEs));
-                jODE = find(contains(species,upstreamODEs));
+                jStochastic = find(~ismember(species,upstreamODEs));
+                jODE = find(ismember(species,upstreamODEs));
                 timeFunName = 'hybridFactor';
                 jntFactorName = 'hybridJointFactor';
             else
