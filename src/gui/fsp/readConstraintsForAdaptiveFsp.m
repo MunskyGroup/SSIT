@@ -78,8 +78,16 @@ if isempty(functionCache)
     functionCache = containers.Map('KeyType','char','ValueType','any');
 end
 if isKey(functionCache, cacheKey)
+    % Reuse the generated file only if it can still be found: the file may
+    % have been deleted (temp-folder cleanup) or tempdir removed from the
+    % path (e.g. by a path reset), which leaves a stale handle.
     constraintFunctions = functionCache(cacheKey);
-    return
+    functionName = func2str(constraintFunctions);
+    if exist(fullfile(tempdir, [functionName, '.m']), 'file') == 2 && ...
+            makeVisible(functionName)
+        return
+    end
+    remove(functionCache, cacheKey);
 end
 
 tempName = tempname;
@@ -117,9 +125,19 @@ end
 fprintf(fileId, 'end\n');
 fclose(fileId);
 
-if ~contains([path, pathsep], [tempdir, pathsep])
-    addpath(tempdir);
-end
+makeVisible(functionName);
 constraintFunctions = str2func(functionName);
 functionCache(cacheKey) = constraintFunctions;
+end
+
+function ok = makeVisible(functionName)
+% True if the generated function in tempdir can be called.  If MATLAB cannot
+% find it (tempdir not on the path, or the folder listing is out of date),
+% add tempdir to the path and refresh, then check again.
+ok = exist(functionName, 'file') == 2;
+if ~ok
+    addpath(tempdir);
+    rehash;
+    ok = exist(functionName, 'file') == 2;
+end
 end

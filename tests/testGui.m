@@ -18,8 +18,9 @@ classdef testGui < matlab.uitest.TestCase
            fclose(fid);
 
            % --- Put stub in front of MATLAB path ---
-           origPath = addpath(stubDir);
-           cleanup = onCleanup(@() path(origPath)); % restore later
+           addpath(stubDir);
+           % Keep the stub for all tests; remove it (only it) after the last one.
+           testCase1.addTeardown(@() rmpath(stubDir));
 
            close all force
            cd ../  % Change to the main SSIT directory.
@@ -103,6 +104,8 @@ classdef testGui < matlab.uitest.TestCase
 
             hold(tc.GUI.FIMEllipseAxes,'on');
 
+            tc.GUI.ObservableSpeciesListBox.Value = 'mRNA';
+
             % Run FSP with various buttons
             Buttons = {'PlotInformationvsTimeButton',...
                 'ManuallyAllocateMeasurementsperTimePointButton',...
@@ -132,8 +135,8 @@ classdef testGui < matlab.uitest.TestCase
             fclose(fid);
 
             % --- Put stub in front of MATLAB path ---
-            origPath = addpath(stubDir);
-            cleanup = onCleanup(@() path(origPath)); % restore later
+            addpath(stubDir);
+            cleanup = onCleanup(@() rmpath(stubDir)); % remove only the stub (keep paths added during the test)
 
             % Test that a hybrid model with data can be loaded into GUI.
             tc.choose(tc.GUI.ChooseSSITModel,'ModelDUSP1_100nM');

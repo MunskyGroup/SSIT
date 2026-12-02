@@ -32,3 +32,7 @@ end
 app = clearDataConstraints(app);
 
 app.ObservableSpeciesListBox.Items = app.SSITModel.species;
+% Default: every stochastic species is observable (clearing the Items above
+% also cleared the selection, which would leave no species observed).
+app.ObservableSpeciesListBox.Value = ...
+    setdiff(app.SSITModel.species,app.SSITModel.hybridOptions.upstreamODEs,'stable');

@@ -67,7 +67,7 @@ for DistType = 0:1
         % Switches plotted data, (e.g., x1, x2, x3,...), and legend depending on if the
         % species was selected for plotting.
         for icb=1:NdDat
-            cb = ismember(app.SpeciesForFitPlot.Items{icb},app.SpeciesForFitPlot.Value);
+            cb = ismember(app.SpeciesForFitPlot.Value{icb},app.SpeciesForFitPlot.Items);
             % Plts_to_make(cb) = 1;
 
             indsToSumOver = setdiff([1:NdModFit],icb);
