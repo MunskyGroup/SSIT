@@ -3802,7 +3802,10 @@ classdef SSIT
                 case 'D-opt'
                     met = @(A)-max(0,det(A));
                 case 'D-cov'
-                    met = @(A)max(0,det(inv(A)));
+                    % det(inv(A)) = 1/det(A), without the inversion (and
+                    % its singular-matrix warnings).  A singular FIM
+                    % (det <= 0) gives Inf; abs() avoids 1/-0 = -Inf.
+                    met = @(A)1/abs(max(0,det(A)));
                 case 'E-opt'
                     met = @(A)-min(eig(A));
                 case 'E-cov'
@@ -3883,27 +3886,62 @@ classdef SSIT
                 NcGuess = NcFixed+NcGuess;
             end
 
-            % Process to search for optimal experiment
+            % Score of a design (same statistic over parameter sets as in
+            % SSIT.findBestMove).
+            if isempty(statistic) || strcmp(statistic,'mean')
+                stat = @mean;
+            else
+                stat = @median;
+            end
+            designObj = @(Nc)stat(cellfun(met, SSIT.totalFim(fims,Nc,covPrior)));
+
+            % Process to search for optimal experiment.  currentObj is the
+            % running score of the current design, updated only when a move
+            % is accepted.  A move must beat it by a small relative margin,
+            % so the accepted scores strictly decrease and rounding noise
+            % (e.g., in det of a nearly singular FIM) cannot keep the search
+            % going.  Ties (e.g., every candidate infinite) keep the current
+            % design, so the default evenly spread guess is not collapsed
+            % onto the first time point.
+            relTolMove = 1e-10;
+            currentObj = designObj(NcGuess);
             Converged = 0;
             while Converged==0
                 Converged = 1;
                 % Iterate through the time points
                 for i = 1:NT
-                    % If
+                    % Try moving chunks of cells from time point i.
                     while NcGuess(i)-incrementAdd>=NcFixed(i)
                         Ncp = NcGuess;
                         Ncp(i) = Ncp(i)-incrementAdd;
-                        k = SSIT.findBestMove(fims,Ncp,met,NcMax,statistic,covPrior,incrementAdd);
-                        if k==i
+                        [k,objVals] = SSIT.findBestMove(fims,Ncp,met,NcMax,statistic,covPrior,incrementAdd);
+                        if isfinite(currentObj)
+                            threshold = currentObj - relTolMove*abs(currentObj);
+                        else
+                            threshold = currentObj;  % any finite value beats Inf
+                        end
+                        if k==i || ~(objVals(k) < threshold)
                             break
                         end
                         NcGuess = Ncp;
                         NcGuess(k)=NcGuess(k)+incrementAdd;
+                        currentObj = objVals(k);
                         Converged = 0;
                     end
                 end
             end
             NcDNewDesign = NcGuess - NcFixed;
+
+            % Warn only if the final design's objective is infinite (e.g.,
+            % 1/det(FIM) for a singular FIM), i.e., the metric could not
+            % distinguish designs.
+            if isinf(designObj(NcGuess))
+                warning('SSIT:optimizeCellCounts:infiniteObjective', ...
+                    ['The ''%s'' objective is infinite for the final design ', ...
+                    '(the FIM is singular, e.g., some parameters are not ', ...
+                    'identifiable from the observed species), so the design ', ...
+                    'is not optimized by this metric.'], FIMMetric);
+            end
         end
 
         %% Data Loading and Fitting
@@ -10165,7 +10203,10 @@ end
                 end
             end
         end
-        function k = findBestMove(fims,Ncp,met,NcMax,statistic,covPrior,incrementAdd)
+        function [k,objVals] = findBestMove(fims,Ncp,met,NcMax,statistic,covPrior,incrementAdd)
+            % k = index of the time point at which adding incrementAdd
+            % cells to the design Ncp minimizes the objective; objVals
+            % (Nt x 1) = objective for adding them at each time point.
             arguments
                 fims
                 Ncp
@@ -10199,13 +10240,12 @@ end
                 end
             end
             switch statistic
-                case 'median'
-                    [~,k] = min(median(objFun,2));
                 case 'mean'
-                    [~,k] = min(mean(objFun,2));
-                otherwise
-                    [~,k] = min(median(objFun,2));
+                    objVals = mean(objFun,2);
+                otherwise  % 'median'
+                    objVals = median(objFun,2);
             end
+            [~,k] = min(objVals);
         end
         function propensities = parameterizePropensities(GenProps,Parset)
             propensities = GenProps;
