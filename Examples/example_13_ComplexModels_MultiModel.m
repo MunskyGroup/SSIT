@@ -38,7 +38,7 @@
   combinedModel = combinedModel.initializeStateSpaces;
 
 % Fit the multimodel:
-  fitOptions = optimset('Display','iter','MaxIter',1000);
+  fitOptions = optimset('Display','final','MaxIter',1000);
   combinedModel = combinedModel.maximizeLikelihood(fitOptions=fitOptions);
 
 % Plot fits:  

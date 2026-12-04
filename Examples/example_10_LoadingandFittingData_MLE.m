@@ -32,8 +32,9 @@ STL1_4state.summarizeModel
 fitpars = 13;
 STL1_4state.fittingOptions.modelVarsToFit = 1:fitpars;
 
-% Set fitOptions, with the maximum allowable number of iterations to fit:
-fitOptions = optimset('Display','iter','MaxIter',2000);
+% Set fitOptions, with the maximum allowable number of iterations to fit
+% and showing only the final result of the search:
+fitOptions = optimset('Display','final','MaxIter',2000);
 
 %% Compute the MLEs:
 % Model =Model.maximizeLikelihood(fitOptions=fitOptions);

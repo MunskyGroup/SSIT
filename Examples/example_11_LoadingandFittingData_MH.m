@@ -49,8 +49,9 @@ STL1_4state.fittingOptions.logPrior = ...
 %% Iterating between MLE and MH
 %  Running a few rounds of MLE and MH together may improve convergence.
 
-% Set fitOptions, with the maximum allowable number of iterations to fit:
-fitOptions = optimset('Display','iter','MaxIter',2000);
+% Set fitOptions, with the maximum allowable number of iterations to fit
+% and showing only the final result of the search:
+fitOptions = optimset('Display','final','MaxIter',2000);
 
 for i=1:2
     % Maximize likelihood:

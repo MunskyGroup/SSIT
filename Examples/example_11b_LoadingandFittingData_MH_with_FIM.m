@@ -44,7 +44,7 @@ STL1_4state.fittingOptions.logPrior = ...
 STL1_4state = STL1_4state.setMaxBounds({'mRNA',300});
 
 % Refit with the prior to find the MAP
-fitOptions = optimset('Display','iter','MaxIter',1000);
+fitOptions = optimset('Display','final','MaxIter',1000);
 for i = 1:5
     STL1_4state = STL1_4state.maximizeLikelihood(fitOptions=fitOptions);
 end

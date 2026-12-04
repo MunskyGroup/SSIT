@@ -126,7 +126,7 @@ for iExpt = 1:nExptRounds
     ModelGuess = ModelGuess.loadData(dataFile,dataToFit);
             
     % Fit Model to data.
-    fitOptions = optimset('Display','none','MaxIter',maxFitIter);
+    fitOptions = optimset('Display','final','MaxIter',maxFitIter);
     for iFitIter=1:nFitRounds
         fitPars = ModelGuess.maximizeLikelihood([],fitOptions);
         ModelGuess.parameters(:,2) = num2cell(fitPars);

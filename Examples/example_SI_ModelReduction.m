@@ -50,6 +50,8 @@ makePlots = false;        % for each model, plot the full FSP (thick black) and 
 % Combinations of time-varying models (isTimeVarying) with reductions that
 % are not appropriate for time-varying problems (allowsTimeVarying = false)
 % are skipped.
+verbose = false; % (true) show results after each combination of model and method. 
+% (false) Show results only at end.
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %% Choose which type of model reduction to apply.
@@ -369,9 +371,12 @@ for iModel = 1:length(testModels)
         resultsVars = who('-file',resultsFile,'results_*');
         savedResults = struct2cell(load(resultsFile,resultsVars{:}));
         resultsTable = vertcat(savedResults{:});
-        disp(resultsTable)
+        if verbose
+            disp(resultsTable)
+        end
     end
 end
+disp(resultsTable)
 
 %% Local functions
 function plotReductionComparison(fMeans,fMarg,soln,Model,indSpecies,indTimes,label,lineProps,xShift)

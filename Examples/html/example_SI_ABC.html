@@ -9,7 +9,7 @@ To make changes, update the MATLAB code and republish this document.
 <title>example_SI_ABC</title>
 <meta name="generator" content="MATLAB 25.2">
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
-<meta name="DC.date" content="2026-10-31">
+<meta name="DC.date" content="2026-12-02">
 <meta name="DC.source" content="example_SI_ABC.m">
 <style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
@@ -152,6 +152,12 @@ scRNAseq.fittingOptions.logPrior = @(x)-sum(log10(x).^2/2);
 <span class="comment">% log10(theta) ~ N(0,1)  &lt;=&gt;  ln(theta) ~ N(0,(ln 10)^2).</span>
 priorCovariance = log(10)^2*eye(length(fitpars));
 </pre>
+<pre class="codeoutput">Warning: Column headers from the file were modified to make them valid MATLAB
+identifiers before creating variable names for the table. The original column
+headers are saved in the VariableDescriptions property.
+Set 'VariableNamingRule' to 'preserve' to use the original column headers as
+table variable names. 
+</pre>
 <h2 id="5">Compute FIM for use in Proposal Distribution</h2>
 <p>Use the FIM to generate the covariance matrix for the proposal distribution. This step is optional and only possible for models for which the FSP solution can be obtained, but using the FIM inverse in the proposal distribution often leads to improved mixing of the MH chains. FIMs are computed in log-parameter space (scale='log') because the MH sampler works on log(parameters) by default (fitOptions.logForm=true). COV approximates the posterior covariance of log(parameters) for the full dataset (dataSet.nCells cells at each time) combined with the lognormal prior (priorCovariance, also in natural-log space).</p>
 <pre class="codeinput">scRNAseq = scRNAseq.solve(solver=<span class="string">'fsp'</span>);    <span class="comment">% Initial FSP solve</span>
@@ -222,11 +228,8 @@ L = zeros(1,20);
 <span class="keyword">end</span>
 std(L)   <span class="comment">% if well above ~2, noise in the model simulations will lead to low acceptance</span>
 </pre>
-<pre class="codeoutput">
-ans =
-
-   3.803105215615914
-
+<pre class="codeoutput">ans =
+   4.5371e+00
 </pre>
 <h2 id="9">Run ABC search with three different loss functions</h2>
 <p>For each MH step, runABCsearch: * simulates the SSA at the proposed parameters, * computes the chosen loss against the data (plus the prior, if set in scRNAseq.fittingOptions.logPrior), * accepts/rejects using exp(-loss) as the (approximate) posterior.</p>
@@ -249,84 +252,81 @@ ABCMetricShort = {<span class="string">'log(L)'</span>,<span class="string">'1-n
     disp(parsABC(:).');
 <span class="keyword">end</span>
 </pre>
-<pre class="codeoutput">Completed 0 out of 2000 samples. Acceptance = 0.51
-Completed 100 out of 2000 samples. Acceptance = 0.54
-Completed 200 out of 2000 samples. Acceptance = 0.55333
-Completed 300 out of 2000 samples. Acceptance = 0.575
-Completed 400 out of 2000 samples. Acceptance = 0.576
-Completed 500 out of 2000 samples. Acceptance = 0.58167
-Completed 600 out of 2000 samples. Acceptance = 0.57714
-Completed 700 out of 2000 samples. Acceptance = 0.5675
-Completed 800 out of 2000 samples. Acceptance = 0.56222
-Completed 900 out of 2000 samples. Acceptance = 0.561
-Completed 1000 out of 2000 samples. Acceptance = 0.55091
-Completed 1100 out of 2000 samples. Acceptance = 0.55917
-Completed 1200 out of 2000 samples. Acceptance = 0.56385
-Completed 1300 out of 2000 samples. Acceptance = 0.56429
-Completed 1400 out of 2000 samples. Acceptance = 0.55667
-Completed 1500 out of 2000 samples. Acceptance = 0.55188
-Completed 1600 out of 2000 samples. Acceptance = 0.55294
-Completed 1700 out of 2000 samples. Acceptance = 0.55167
+<pre class="codeoutput">Completed 0 out of 2000 samples. Acceptance = 0.59
+Completed 100 out of 2000 samples. Acceptance = 0.58
+Completed 200 out of 2000 samples. Acceptance = 0.56
+Completed 300 out of 2000 samples. Acceptance = 0.5725
+Completed 400 out of 2000 samples. Acceptance = 0.574
+Completed 500 out of 2000 samples. Acceptance = 0.57667
+Completed 600 out of 2000 samples. Acceptance = 0.57286
+Completed 700 out of 2000 samples. Acceptance = 0.57875
+Completed 800 out of 2000 samples. Acceptance = 0.57333
+Completed 900 out of 2000 samples. Acceptance = 0.57
+Completed 1000 out of 2000 samples. Acceptance = 0.56455
+Completed 1100 out of 2000 samples. Acceptance = 0.5575
+Completed 1200 out of 2000 samples. Acceptance = 0.55769
+Completed 1300 out of 2000 samples. Acceptance = 0.55714
+Completed 1400 out of 2000 samples. Acceptance = 0.56
+Completed 1500 out of 2000 samples. Acceptance = 0.55437
+Completed 1600 out of 2000 samples. Acceptance = 0.55059
+Completed 1700 out of 2000 samples. Acceptance = 0.54833
 Completed 1800 out of 2000 samples. Acceptance = 0.55
-Completed 1900 out of 2000 samples. Acceptance = 0.5485
-Completed 2000 out of 2000 samples. Acceptance = 0.54238
+Completed 1900 out of 2000 samples. Acceptance = 0.551
+Completed 2000 out of 2000 samples. Acceptance = 0.55429
 ABC completed for marginal_loglik.
-Minimum loss value: 2556.37
+Minimum loss value: 2554.44
 Best-fit parameters (ABC):
-  88.069055783565787   0.140157416267385
-
-Completed 0 out of 2000 samples. Acceptance = 0.44
-Completed 100 out of 2000 samples. Acceptance = 0.465
-Completed 200 out of 2000 samples. Acceptance = 0.49
-Completed 300 out of 2000 samples. Acceptance = 0.5175
-Completed 400 out of 2000 samples. Acceptance = 0.524
-Completed 500 out of 2000 samples. Acceptance = 0.52167
-Completed 600 out of 2000 samples. Acceptance = 0.51143
-Completed 700 out of 2000 samples. Acceptance = 0.51
-Completed 800 out of 2000 samples. Acceptance = 0.50111
-Completed 900 out of 2000 samples. Acceptance = 0.493
-Completed 1000 out of 2000 samples. Acceptance = 0.48818
-Completed 1100 out of 2000 samples. Acceptance = 0.4875
-Completed 1200 out of 2000 samples. Acceptance = 0.48769
-Completed 1300 out of 2000 samples. Acceptance = 0.48929
-Completed 1400 out of 2000 samples. Acceptance = 0.49067
-Completed 1500 out of 2000 samples. Acceptance = 0.49312
-Completed 1600 out of 2000 samples. Acceptance = 0.49529
-Completed 1700 out of 2000 samples. Acceptance = 0.49111
-Completed 1800 out of 2000 samples. Acceptance = 0.49158
-Completed 1900 out of 2000 samples. Acceptance = 0.492
-Completed 2000 out of 2000 samples. Acceptance = 0.48857
+   1.0172e+02   1.5846e-01
+Completed 0 out of 2000 samples. Acceptance = 0.5
+Completed 100 out of 2000 samples. Acceptance = 0.485
+Completed 200 out of 2000 samples. Acceptance = 0.47333
+Completed 300 out of 2000 samples. Acceptance = 0.4675
+Completed 400 out of 2000 samples. Acceptance = 0.46
+Completed 500 out of 2000 samples. Acceptance = 0.475
+Completed 600 out of 2000 samples. Acceptance = 0.47429
+Completed 700 out of 2000 samples. Acceptance = 0.485
+Completed 800 out of 2000 samples. Acceptance = 0.48667
+Completed 900 out of 2000 samples. Acceptance = 0.489
+Completed 1000 out of 2000 samples. Acceptance = 0.48273
+Completed 1100 out of 2000 samples. Acceptance = 0.475
+Completed 1200 out of 2000 samples. Acceptance = 0.47
+Completed 1300 out of 2000 samples. Acceptance = 0.47214
+Completed 1400 out of 2000 samples. Acceptance = 0.47133
+Completed 1500 out of 2000 samples. Acceptance = 0.47187
+Completed 1600 out of 2000 samples. Acceptance = 0.47176
+Completed 1700 out of 2000 samples. Acceptance = 0.46333
+Completed 1800 out of 2000 samples. Acceptance = 0.46263
+Completed 1900 out of 2000 samples. Acceptance = 0.464
+Completed 2000 out of 2000 samples. Acceptance = 0.46619
 ABC completed for scaled_one_norm.
-Minimum loss value: 199.82
+Minimum loss value: 197.491
 Best-fit parameters (ABC):
-  95.511590687861187   0.140814360718210
-
-Completed 0 out of 2000 samples. Acceptance = 0.72
-Completed 100 out of 2000 samples. Acceptance = 0.71
-Completed 200 out of 2000 samples. Acceptance = 0.71
-Completed 300 out of 2000 samples. Acceptance = 0.7125
-Completed 400 out of 2000 samples. Acceptance = 0.704
-Completed 500 out of 2000 samples. Acceptance = 0.69667
-Completed 600 out of 2000 samples. Acceptance = 0.70714
-Completed 700 out of 2000 samples. Acceptance = 0.7025
-Completed 800 out of 2000 samples. Acceptance = 0.71
-Completed 900 out of 2000 samples. Acceptance = 0.711
-Completed 1000 out of 2000 samples. Acceptance = 0.71182
-Completed 1100 out of 2000 samples. Acceptance = 0.71083
-Completed 1200 out of 2000 samples. Acceptance = 0.70385
-Completed 1300 out of 2000 samples. Acceptance = 0.70571
-Completed 1400 out of 2000 samples. Acceptance = 0.706
-Completed 1500 out of 2000 samples. Acceptance = 0.69812
-Completed 1600 out of 2000 samples. Acceptance = 0.69706
-Completed 1700 out of 2000 samples. Acceptance = 0.69222
-Completed 1800 out of 2000 samples. Acceptance = 0.69316
-Completed 1900 out of 2000 samples. Acceptance = 0.6945
-Completed 2000 out of 2000 samples. Acceptance = 0.69857
+   9.8578e+01   1.4082e-01
+Completed 0 out of 2000 samples. Acceptance = 0.64
+Completed 100 out of 2000 samples. Acceptance = 0.64
+Completed 200 out of 2000 samples. Acceptance = 0.66
+Completed 300 out of 2000 samples. Acceptance = 0.6675
+Completed 400 out of 2000 samples. Acceptance = 0.674
+Completed 500 out of 2000 samples. Acceptance = 0.66
+Completed 600 out of 2000 samples. Acceptance = 0.67286
+Completed 700 out of 2000 samples. Acceptance = 0.68375
+Completed 800 out of 2000 samples. Acceptance = 0.68778
+Completed 900 out of 2000 samples. Acceptance = 0.691
+Completed 1000 out of 2000 samples. Acceptance = 0.69
+Completed 1100 out of 2000 samples. Acceptance = 0.68917
+Completed 1200 out of 2000 samples. Acceptance = 0.68692
+Completed 1300 out of 2000 samples. Acceptance = 0.68571
+Completed 1400 out of 2000 samples. Acceptance = 0.67867
+Completed 1500 out of 2000 samples. Acceptance = 0.67875
+Completed 1600 out of 2000 samples. Acceptance = 0.68059
+Completed 1700 out of 2000 samples. Acceptance = 0.68611
+Completed 1800 out of 2000 samples. Acceptance = 0.68579
+Completed 1900 out of 2000 samples. Acceptance = 0.6875
+Completed 2000 out of 2000 samples. Acceptance = 0.68429
 ABC completed for ksstat.
-Minimum loss value: 5.48994
+Minimum loss value: 5.48699
 Best-fit parameters (ABC):
-  83.856475585180860   0.141753140101199
-
+   1.2369e+02   1.6120e-01
 </pre>
 <h2 id="10">Reference posterior using FSP-based Metropolis-Hastings</h2>
 <p>The FSP gives the exact likelihood, so this is the reference posterior for judging the ABC results. The same MH settings, proposal and prior are used for a fair comparison. The SSA burn-in period is removed and recomputeCurrentState is turned off, because the FSP likelihood is deterministic.</p>
@@ -337,27 +337,27 @@ fitOptions.recomputeCurrentState = false;   <span class="comment">% Do not Recom
 scRNAseq = scRNAseq.maximizeLikelihood(fitOptions=fitOptions,<span class="keyword">...</span>
     fitAlgorithm=<span class="string">'MetropolisHastings'</span>);
 </pre>
-<pre class="codeoutput">Completed 0 out of 2000 samples. Acceptance = 0.63
-Completed 100 out of 2000 samples. Acceptance = 0.68
-Completed 200 out of 2000 samples. Acceptance = 0.69333
-Completed 300 out of 2000 samples. Acceptance = 0.7075
-Completed 400 out of 2000 samples. Acceptance = 0.706
-Completed 500 out of 2000 samples. Acceptance = 0.69833
-Completed 600 out of 2000 samples. Acceptance = 0.69714
-Completed 700 out of 2000 samples. Acceptance = 0.69375
-Completed 800 out of 2000 samples. Acceptance = 0.69556
-Completed 900 out of 2000 samples. Acceptance = 0.704
-Completed 1000 out of 2000 samples. Acceptance = 0.70727
-Completed 1100 out of 2000 samples. Acceptance = 0.71167
-Completed 1200 out of 2000 samples. Acceptance = 0.71615
-Completed 1300 out of 2000 samples. Acceptance = 0.71643
-Completed 1400 out of 2000 samples. Acceptance = 0.714
-Completed 1500 out of 2000 samples. Acceptance = 0.71437
-Completed 1600 out of 2000 samples. Acceptance = 0.71765
-Completed 1700 out of 2000 samples. Acceptance = 0.71722
-Completed 1800 out of 2000 samples. Acceptance = 0.71895
-Completed 1900 out of 2000 samples. Acceptance = 0.718
-Completed 2000 out of 2000 samples. Acceptance = 0.71476
+<pre class="codeoutput">Completed 0 out of 2000 samples. Acceptance = 0.72
+Completed 100 out of 2000 samples. Acceptance = 0.705
+Completed 200 out of 2000 samples. Acceptance = 0.72333
+Completed 300 out of 2000 samples. Acceptance = 0.715
+Completed 400 out of 2000 samples. Acceptance = 0.724
+Completed 500 out of 2000 samples. Acceptance = 0.71333
+Completed 600 out of 2000 samples. Acceptance = 0.71286
+Completed 700 out of 2000 samples. Acceptance = 0.70625
+Completed 800 out of 2000 samples. Acceptance = 0.70333
+Completed 900 out of 2000 samples. Acceptance = 0.706
+Completed 1000 out of 2000 samples. Acceptance = 0.70455
+Completed 1100 out of 2000 samples. Acceptance = 0.705
+Completed 1200 out of 2000 samples. Acceptance = 0.69923
+Completed 1300 out of 2000 samples. Acceptance = 0.70429
+Completed 1400 out of 2000 samples. Acceptance = 0.70667
+Completed 1500 out of 2000 samples. Acceptance = 0.70625
+Completed 1600 out of 2000 samples. Acceptance = 0.70882
+Completed 1700 out of 2000 samples. Acceptance = 0.70944
+Completed 1800 out of 2000 samples. Acceptance = 0.71053
+Completed 1900 out of 2000 samples. Acceptance = 0.7065
+Completed 2000 out of 2000 samples. Acceptance = 0.70286
 </pre>
 <h2 id="11">Plot Comparison</h2>
 <p>MH chains are stored in log-parameter space when logForm = true (the default), so convert back to linear values for plotting.</p>

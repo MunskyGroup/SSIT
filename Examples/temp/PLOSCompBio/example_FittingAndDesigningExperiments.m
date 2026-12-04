@@ -39,7 +39,7 @@ Model.fittingOptions.modelVarsToFit = 1:7;
 % Next, we call a fitting routine to maximize the likelihood of the data
 % given the model.  Once that is complete, we update the model parameters
 % and call a function to generate a plot of the results.
-fitOptions = optimset('Display','none','MaxIter',1000);
+fitOptions = optimset('Display','final','MaxIter',1000);
 fitOptions.suppressFSPExpansion = true; 
 % Fitting can be much faster if we choose not to expand the FSP during each
 % step, but this also introduces an approximation error.

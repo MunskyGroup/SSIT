@@ -41,7 +41,7 @@ save(saveFile,"STL1_4state_pipe")
 % ("../src/exampleData/examplePipelines/fittingPipelineExample.m") 
 Pipeline = 'fittingPipelineExample';
 pipelineArgs.maxIter = 1000;
-pipelineArgs.display = 'iter';
+pipelineArgs.display = 'final';
 pipelineArgs.makePlot = false;
 
 SSIT(saveFile,'STL1_4state_pipe',[],Pipeline,pipelineArgs,saveFile);

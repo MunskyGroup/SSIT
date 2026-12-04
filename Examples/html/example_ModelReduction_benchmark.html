@@ -9,7 +9,7 @@ To make changes, update the MATLAB code and republish this document.
 <title>example_ModelReduction_benchmark</title>
 <meta name="generator" content="MATLAB 25.2">
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
-<meta name="DC.date" content="2026-10-31">
+<meta name="DC.date" content="2026-12-02">
 <meta name="DC.source" content="example_ModelReduction_benchmark.m">
 <style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
@@ -224,11 +224,8 @@ Model1.fspOptions.fspTol = inf;
     fspSoln2 = Model1.Solutions;
 <span class="keyword">end</span>
 </pre>
-<pre class="codeoutput">
-fullModelSolveTime =
-
-  79.263864708333330
-
+<pre class="codeoutput">fullModelSolveTime =
+   7.1318e+01
 </pre>
 <h2 id="5">Solving the reduced models</h2>
 <p>Make a copy of the full model.</p>
@@ -254,16 +251,10 @@ fspSolnRed = Model2.solve(returnType=<span class="string">'soln'</span>);
 redModelSolveTime = toc
 speedUpFactor = fullModelSolveTime/redModelSolveTime
 </pre>
-<pre class="codeoutput">
-redModelSolveTime =
-
-   0.609206583333333
-
-
+<pre class="codeoutput">redModelSolveTime =
+   5.1347e-01
 speedUpFactor =
-
-     1.301099936816726e+02
-
+   1.3890e+02
 </pre>
 <h2 id="6">Compare results</h2>
 <pre class="codeinput">nSpecies = length(Model1.species);

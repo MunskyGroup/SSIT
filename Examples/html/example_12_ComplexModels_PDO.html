@@ -9,7 +9,7 @@ To make changes, update the MATLAB code and republish this document.
 <title>example_12_ComplexModels_PDO</title>
 <meta name="generator" content="MATLAB 25.2">
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
-<meta name="DC.date" content="2026-10-31">
+<meta name="DC.date" content="2026-12-02">
 <meta name="DC.source" content="example_12_ComplexModels_PDO.m">
 <style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
@@ -191,28 +191,25 @@ Input Signals:
      Hog1(t) = A*(((1-(exp(1)^(-r1*(t-t0))))*exp(1)^(-r2*(t-t0)))/(1+((1-(exp(1)^(-r1*(t-t0))))*exp(1)^(-r2*(t-t0)))/M))^n*(t&gt;t0)
  
 Model Parameters:
-    {'t0'  }    {[    4.770417059382935]}
-    {'k12' }    {[   99.107163365588320]}
-    {'k21o'}    {[9.215112563659051e+03]}
-    {'k21i'}    {[    3.498940301110078]}
-    {'k23' }    {[    0.379359819375265]}
-    {'k34' }    {[    2.098934318891336]}
-    {'k32' }    {[    5.368845545376994]}
-    {'k43' }    {[    0.724819360890009]}
-    {'dr'  }    {[    0.233150893841714]}
-    {'kr1' }    {[    0.073365841025408]}
-    {'kr2' }    {[    0.267892459404368]}
-    {'kr3' }    {[1.068857069456730e+02]}
-    {'kr4' }    {[   13.673278739782990]}
-    {'r1'  }    {[    0.004140000000000]}
-    {'r2'  }    {[    0.426000000000000]}
-    {'A'   }    {[9.300000000000000e+09]}
-    {'M'   }    {[6.400000000000001e-04]}
-    {'n'   }    {[    3.100000000000000]}
-
-
+    {'t0'  }    {[4.8032e+00]}
+    {'k12' }    {[1.3427e+02]}
+    {'k21o'}    {[1.2225e+04]}
+    {'k21i'}    {[3.3007e+00]}
+    {'k23' }    {[4.1812e-01]}
+    {'k34' }    {[8.0325e+00]}
+    {'k32' }    {[1.5709e+01]}
+    {'k43' }    {[1.0466e+00]}
+    {'dr'  }    {[2.2773e-01]}
+    {'kr1' }    {[7.0118e-02]}
+    {'kr2' }    {[2.1552e-01]}
+    {'kr3' }    {[2.2077e+02]}
+    {'kr4' }    {[2.1305e+01]}
+    {'r1'  }    {[4.1400e-03]}
+    {'r2'  }    {[4.2600e-01]}
+    {'A'   }    {[9.3000e+09]}
+    {'M'   }    {[6.4000e-04]}
+    {'n'   }    {[3.1000e+00]}
 ans = 
-
   SSIT with properties:
 
                        parameters: {18&times;2 cell}
@@ -226,6 +223,7 @@ ans =
                       sensOptions: [1&times;1 struct]
                        ssaOptions: [1&times;1 struct]
                        pdoOptions: [1&times;1 struct]
+                       pgfOptions: [1&times;1 struct]
                    fittingOptions: [1&times;1 struct]
                  initialCondition: [5&times;1 double]
                      initialProbs: 1
@@ -250,7 +248,6 @@ ans =
                          GUIProps: []
                    fspConstraints: [1&times;1 struct]
                    pars_container: [18&times;1 containers.Map]
-
 </pre>
 <h2 id="5">PDO Calculations</h2>
 <h2 id="6">Ex(1): Calibrate PDO from cytoplasmic mRNA count data</h2>
@@ -356,57 +353,54 @@ STL1_4state.plotFIMResults(fimTotal_free, <span class="string">'log'</span>,<spa
     FigureHandle=f24, Colors=struct(<span class="string">'EllipseColors'</span>,[0.9 0.6 0.2],<span class="keyword">...</span>
     <span class="string">'CenterSquare'</span>,[0.96,0.47,0.16]));
 </pre>
-<pre class="codeoutput">
+<pre class="codeoutput">Warning: Integer operands are required for colon operator when used as index. 
+Warning: Integer operands are required for colon operator when used as index. 
 eigDisp =
-
-   2.000000000480718
-   2.000000005711970
-   2.000000224827643
-   2.000001818945032
-   2.000335058127646
-   2.001235326386287
-   2.014729772222912
-   2.022701585962472
-   2.043799181237050
-   2.209302062188669
-   3.322555108378215
-   3.637919579485072
-   5.048166261650382
-
-
+   2.0000e+00
+   2.0000e+00
+   2.0000e+00
+   2.0000e+00
+   2.0000e+00
+   2.0011e+00
+   2.0048e+00
+   2.1542e+00
+   2.1630e+00
+   2.3765e+00
+   3.2709e+00
+   3.5656e+00
+   5.0896e+00
+Warning: Integer operands are required for colon operator when used as index. 
+Warning: Integer operands are required for colon operator when used as index. 
 eigDisp =
-
-   2.000000000001490
-   2.000000000007712
-   2.000000000497373
-   2.000000008224335
-   2.000004488534031
-   2.000032276818914
-   2.000207514634754
-   2.002574346907055
-   2.009648087318092
-   2.024896191552311
-   2.522405253271821
-   3.351977158865419
-   4.940363401177845
-
-
+   2.0000e+00
+   2.0000e+00
+   2.0000e+00
+   2.0000e+00
+   2.0000e+00
+   2.0000e+00
+   2.0004e+00
+   2.0032e+00
+   2.0452e+00
+   2.1237e+00
+   2.4891e+00
+   3.2397e+00
+   4.9771e+00
+Warning: Integer operands are required for colon operator when used as index. 
+Warning: Integer operands are required for colon operator when used as index. 
 eigDisp =
-
-  -2.450821320849772
-  -0.347330683647960
-   0.304940512818534
-   1.118908337804811
-   1.357119686999540
-   2.142020573498368
-   2.683568601127382
-   2.789212636052817
-   3.250194648210733
-   3.441007350146510
-   3.894108774718813
-   4.177253453606612
-   4.643879178185496
-
+  -1.8641e+00
+  -3.3046e-01
+   3.0540e-01
+   1.1235e+00
+   1.3582e+00
+   2.1415e+00
+   2.6841e+00
+   2.7894e+00
+   3.2498e+00
+   3.4411e+00
+   3.8940e+00
+   4.1772e+00
+   4.6438e+00
 </pre>
 <img vspace="5" hspace="5" src="example_12_ComplexModels_PDO_05.png" alt=""> <img vspace="5" hspace="5" src="example_12_ComplexModels_PDO_06.png" alt=""> <img vspace="5" hspace="5" src="example_12_ComplexModels_PDO_07.png" alt=""> <img vspace="5" hspace="5" src="example_12_ComplexModels_PDO_08.png" alt=""> <img vspace="5" hspace="5" src="example_12_ComplexModels_PDO_09.png" alt=""> <h2 id="9">Save PDO models + results:</h2>
 <pre class="codeinput">saveNames = unique({<span class="string">'STL1_4state_PDO'</span>

@@ -9,7 +9,7 @@ To make changes, update the MATLAB code and republish this document.
 <title>example_14_PipelinesAndClusterComputing</title>
 <meta name="generator" content="MATLAB 25.2">
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
-<meta name="DC.date" content="2026-10-31">
+<meta name="DC.date" content="2026-12-03">
 <meta name="DC.source" content="example_14_PipelinesAndClusterComputing.m">
 <style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
@@ -183,28 +183,25 @@ Input Signals:
      Hog1(t) = A*(((1-(exp(1)^(-r1*(t-t0))))*exp(1)^(-r2*(t-t0)))/(1+((1-(exp(1)^(-r1*(t-t0))))*exp(1)^(-r2*(t-t0)))/M))^n*(t&gt;t0)
  
 Model Parameters:
-    {'t0'  }    {[    4.770417059382935]}
-    {'k12' }    {[   99.107163365588320]}
-    {'k21o'}    {[9.215112563659051e+03]}
-    {'k21i'}    {[    3.498940301110078]}
-    {'k23' }    {[    0.379359819375265]}
-    {'k34' }    {[    2.098934318891336]}
-    {'k32' }    {[    5.368845545376994]}
-    {'k43' }    {[    0.724819360890009]}
-    {'dr'  }    {[    0.233150893841714]}
-    {'kr1' }    {[    0.073365841025408]}
-    {'kr2' }    {[    0.267892459404368]}
-    {'kr3' }    {[1.068857069456730e+02]}
-    {'kr4' }    {[   13.673278739782990]}
-    {'r1'  }    {[    0.004140000000000]}
-    {'r2'  }    {[    0.426000000000000]}
-    {'A'   }    {[9.300000000000000e+09]}
-    {'M'   }    {[6.400000000000001e-04]}
-    {'n'   }    {[    3.100000000000000]}
-
-
+    {'t0'  }    {[4.8098e+00]}
+    {'k12' }    {[3.9539e+02]}
+    {'k21o'}    {[3.7330e+04]}
+    {'k21i'}    {[3.0912e+00]}
+    {'k23' }    {[4.3273e-01]}
+    {'k34' }    {[9.6052e+00]}
+    {'k32' }    {[1.8848e+01]}
+    {'k43' }    {[1.0549e+00]}
+    {'dr'  }    {[2.2428e-01]}
+    {'kr1' }    {[6.9163e-02]}
+    {'kr2' }    {[2.0980e-01]}
+    {'kr3' }    {[2.4906e+02]}
+    {'kr4' }    {[2.2292e+01]}
+    {'r1'  }    {[4.1400e-03]}
+    {'r2'  }    {[4.2600e-01]}
+    {'A'   }    {[9.3000e+09]}
+    {'M'   }    {[6.4000e-04]}
+    {'n'   }    {[3.1000e+00]}
 ans = 
-
   SSIT with properties:
 
                        parameters: {18&times;2 cell}
@@ -218,6 +215,7 @@ ans =
                       sensOptions: [1&times;1 struct]
                        ssaOptions: [1&times;1 struct]
                        pdoOptions: [1&times;1 struct]
+                       pgfOptions: [1&times;1 struct]
                    fittingOptions: [1&times;1 struct]
                  initialCondition: [5&times;1 double]
                      initialProbs: 1
@@ -236,13 +234,12 @@ ans =
        propensitiesGeneralMeanJac: []
        propensitiesGeneralMoments: []
     propensitiesGeneralMomentsJac: []
-             propensityFilePrefix: "STL1_4state"
+             propensityFilePrefix: "STL1_4state_v"
                         Solutions: [1&times;1 struct]
                       description: {'Add model description here'}
                          GUIProps: []
                    fspConstraints: [1&times;1 struct]
                    pars_container: [18&times;1 containers.Map]
-
 </pre>
 <h2 id="5">Running SSIT Pipelines Outside of Matlab</h2>
 <pre class="codeinput">
@@ -259,557 +256,12 @@ save(saveFile,<span class="string">"STL1_4state_pipe"</span>)
 <p>Specify pipeline to apply to model and arguments ("../src/exampleData/examplePipelines/fittingPipelineExample.m")</p>
 <pre class="codeinput">Pipeline = <span class="string">'fittingPipelineExample'</span>;
 pipelineArgs.maxIter = 1000;
-pipelineArgs.display = <span class="string">'iter'</span>;
+pipelineArgs.display = <span class="string">'final'</span>;
 pipelineArgs.makePlot = false;
 
 SSIT(saveFile,<span class="string">'STL1_4state_pipe'</span>,[],Pipeline,pipelineArgs,saveFile);
 </pre>
 <pre class="codeoutput">Successfully loaded SSIT Model STL1_4state_pipe
- 
- Iteration   Func-count         f(x)         Procedure
-     0            1          24774.9         
-     1           14          24774.5         initial simplex
-     2           16          24774.5         contract outside
-     3           18          24774.5         contract inside
-     4           19          24774.5         reflect
-     5           21          24774.5         contract inside
-     6           23          24774.5         contract inside
-     7           25          24774.5         contract outside
-     8           27          24774.5         contract inside
-     9           29          24774.5         contract inside
-    10           31          24774.5         contract inside
-    11           33          24774.5         contract inside
-    12           35          24774.5         contract inside
-    13           37          24774.5         contract inside
-    14           38          24774.5         reflect
-    15           39          24774.5         reflect
-    16           41          24774.5         contract inside
-    17           43          24774.5         contract inside
-    18           44          24774.5         reflect
-    19           45          24774.5         reflect
-    20           47          24774.5         contract inside
-    21           49          24774.5         contract inside
-    22           51          24774.5         contract inside
-    23           53          24774.5         contract inside
-    24           54          24774.5         reflect
-    25           56          24774.5         contract inside
-    26           58          24774.5         contract inside
-    27           59          24774.5         reflect
-    28           61          24774.5         contract inside
-    29           63          24774.5         contract inside
-    30           65          24774.5         contract inside
-    31           67          24774.5         contract inside
-    32           68          24774.5         reflect
-    33           70          24774.5         contract inside
-    34           72          24774.5         contract inside
-    35           73          24774.5         reflect
-    36           74          24774.5         reflect
-    37           76          24774.5         contract inside
-    38           77          24774.5         reflect
-    39           78          24774.5         reflect
-    40           79          24774.5         reflect
-    41           81          24774.5         contract inside
-    42           83          24774.5         contract inside
-    43           85          24774.5         contract inside
-    44           86          24774.5         reflect
-    45           88          24774.5         contract inside
-    46           90          24774.5         reflect
-    47           91          24774.5         reflect
-    48           92          24774.5         reflect
-    49           93          24774.5         reflect
-    50           94          24774.5         reflect
-    51           95          24774.5         reflect
-    52           96          24774.5         reflect
-    53           98          24774.5         contract inside
-    54          100          24774.5         reflect
-    55          102          24774.5         contract inside
-    56          103          24774.5         reflect
-    57          104          24774.5         reflect
-    58          106          24774.5         contract inside
-    59          108          24774.4         reflect
-    60          109          24774.4         reflect
-    61          111          24774.4         contract inside
-    62          112          24774.4         reflect
-    63          114          24774.4         contract inside
-    64          115          24774.4         reflect
-    65          117          24774.4         contract inside
-    66          119          24774.4         reflect
-    67          120          24774.4         reflect
-    68          122          24774.4         contract inside
-    69          124          24774.4         contract inside
-    70          126          24774.4         reflect
-    71          127          24774.4         reflect
-    72          128          24774.4         reflect
-    73          130          24774.4         contract outside
-    74          132          24774.3         reflect
-    75          133          24774.3         reflect
-    76          135          24774.3         contract inside
-    77          137          24774.3         contract inside
-    78          139          24774.3         contract inside
-    79          140          24774.3         reflect
-    80          141          24774.3         reflect
-    81          142          24774.3         reflect
-    82          144          24774.3         contract inside
-    83          146          24774.3         reflect
-    84          148          24774.3         contract inside
-    85          150          24774.3         contract inside
-    86          151          24774.3         reflect
-    87          152          24774.3         reflect
-    88          154          24774.3         contract outside
-    89          156          24774.3         contract inside
-    90          157          24774.3         reflect
-    91          158          24774.3         reflect
-    92          160          24774.3         contract inside
-    93          161          24774.3         reflect
-    94          163          24774.3         reflect
-    95          165          24774.3         reflect
-    96          166          24774.3         reflect
-    97          167          24774.3         reflect
-    98          168          24774.3         reflect
-    99          170          24774.3         contract inside
-   100          171          24774.3         reflect
-   101          173          24774.3         reflect
-   102          174          24774.3         reflect
-   103          175          24774.3         reflect
-   104          177          24774.3         reflect
-   105          178          24774.3         reflect
-   106          179          24774.3         reflect
-   107          181          24774.3         contract inside
-   108          182          24774.3         reflect
-   109          183          24774.3         reflect
-   110          184          24774.3         reflect
-   111          185          24774.3         reflect
-   112          187          24774.2         expand
-   113          188          24774.2         reflect
-   114          189          24774.2         reflect
-   115          190          24774.2         reflect
-   116          191          24774.2         reflect
-   117          192          24774.2         reflect
-   118          193          24774.2         reflect
-   119          194          24774.2         reflect
-   120          195          24774.2         reflect
-   121          197          24774.2         contract inside
-   122          199          24774.2         expand
-   123          200          24774.2         reflect
-   124          201          24774.2         reflect
-   125          202          24774.2         reflect
-   126          203          24774.2         reflect
-   127          204          24774.2         reflect
-   128          205          24774.2         reflect
-   129          206          24774.2         reflect
-   130          208          24774.2         contract inside
-   131          209          24774.2         reflect
-   132          211          24774.2         reflect
-   133          212          24774.2         reflect
-   134          214          24774.2         expand
-   135          215          24774.2         reflect
-   136          216          24774.2         reflect
-   137          217          24774.2         reflect
-   138          218          24774.2         reflect
-   139          219          24774.2         reflect
-   140          220          24774.2         reflect
-   141          221          24774.2         reflect
-   142          223          24774.2         reflect
-   143          224          24774.2         reflect
-   144          225          24774.2         reflect
-   145          227          24774.2         reflect
-   146          228          24774.2         reflect
-   147          229          24774.2         reflect
-   148          230          24774.2         reflect
-   149          232          24774.1         expand
-   150          233          24774.1         reflect
-   151          234          24774.1         reflect
-   152          235          24774.1         reflect
-   153          237          24774.1         contract outside
-   154          239          24774.1         expand
-   155          240          24774.1         reflect
-   156          242          24774.1         reflect
-   157          244          24774.1         expand
-   158          245          24774.1         reflect
-   159          246          24774.1         reflect
-   160          247          24774.1         reflect
-   161          248          24774.1         reflect
-   162          249          24774.1         reflect
-   163          250          24774.1         reflect
-   164          251          24774.1         reflect
-   165          253            24774         expand
-   166          254            24774         reflect
-   167          255            24774         reflect
-   168          256            24774         reflect
-   169          257            24774         reflect
-   170          258            24774         reflect
-   171          260            24774         reflect
-   172          261            24774         reflect
-   173          263            24774         reflect
-   174          264            24774         reflect
-   175          265            24774         reflect
-   176          267            24774         reflect
-   177          268            24774         reflect
-   178          269            24774         reflect
-   179          271            24774         reflect
-   180          272            24774         reflect
-   181          273            24774         reflect
-   182          274            24774         reflect
-   183          276            24774         contract inside
-   184          277            24774         reflect
-   185          278            24774         reflect
-   186          279            24774         reflect
-   187          280            24774         reflect
-   188          281            24774         reflect
-   189          283            24774         reflect
-   190          284            24774         reflect
-   191          285            24774         reflect
-   192          286            24774         reflect
-   193          287            24774         reflect
-   194          289            24774         reflect
-   195          291          24773.9         reflect
-   196          293          24773.9         reflect
-   197          294          24773.9         reflect
-   198          295          24773.9         reflect
-   199          296          24773.9         reflect
-   200          297          24773.9         reflect
-   201          298          24773.9         reflect
-   202          300          24773.9         contract inside
-   203          302          24773.9         reflect
-   204          304          24773.9         reflect
-   205          306          24773.9         reflect
-   206          307          24773.9         reflect
-   207          309          24773.9         reflect
-   208          311          24773.9         reflect
-   209          312          24773.9         reflect
-   210          313          24773.9         reflect
-   211          314          24773.9         reflect
-   212          315          24773.9         reflect
-   213          317          24773.9         reflect
-   214          318          24773.9         reflect
-   215          320          24773.9         contract inside
-   216          321          24773.9         reflect
-   217          323          24773.9         reflect
-   218          325          24773.9         expand
-   219          326          24773.9         reflect
-   220          327          24773.9         reflect
-   221          329          24773.9         contract outside
-   222          330          24773.9         reflect
-   223          331          24773.9         reflect
-   224          333          24773.9         reflect
-   225          334          24773.9         reflect
-   226          335          24773.9         reflect
-   227          337          24773.8         expand
-   228          338          24773.8         reflect
-   229          339          24773.8         reflect
-   230          340          24773.8         reflect
-   231          341          24773.8         reflect
-   232          342          24773.8         reflect
-   233          343          24773.8         reflect
-   234          344          24773.8         reflect
-   235          345          24773.8         reflect
-   236          346          24773.8         reflect
-   237          347          24773.8         reflect
-   238          348          24773.8         reflect
-   239          350          24773.8         reflect
-   240          352          24773.8         reflect
-   241          354          24773.8         reflect
-   242          355          24773.8         reflect
-   243          356          24773.8         reflect
-   244          357          24773.8         reflect
-   245          359          24773.8         reflect
-   246          360          24773.8         reflect
-   247          361          24773.8         reflect
-   248          362          24773.8         reflect
-   249          363          24773.8         reflect
-   250          364          24773.8         reflect
-   251          366          24773.8         contract inside
-   252          368          24773.8         contract outside
-   253          369          24773.8         reflect
-   254          370          24773.8         reflect
-   255          371          24773.8         reflect
-   256          373          24773.8         reflect
-   257          374          24773.8         reflect
-   258          376          24773.8         contract outside
-   259          377          24773.8         reflect
-   260          378          24773.8         reflect
-   261          379          24773.8         reflect
-   262          381          24773.8         contract inside
-   263          383          24773.8         contract inside
-   264          384          24773.8         reflect
-   265          385          24773.8         reflect
-   266          386          24773.8         reflect
-   267          387          24773.8         reflect
-   268          388          24773.8         reflect
-   269          389          24773.8         reflect
-   270          390          24773.8         reflect
-   271          391          24773.8         reflect
-   272          392          24773.8         reflect
-   273          394          24773.8         reflect
-   274          395          24773.8         reflect
-   275          396          24773.8         reflect
-   276          397          24773.8         reflect
-   277          398          24773.8         reflect
-   278          400          24773.8         contract inside
-   279          402          24773.7         reflect
-   280          403          24773.7         reflect
-   281          404          24773.7         reflect
-   282          405          24773.7         reflect
-   283          407          24773.7         expand
-   284          408          24773.7         reflect
-   285          409          24773.7         reflect
-   286          410          24773.7         reflect
-   287          411          24773.7         reflect
-   288          412          24773.7         reflect
-   289          413          24773.7         reflect
-   290          414          24773.7         reflect
-   291          415          24773.7         reflect
-   292          416          24773.7         reflect
-   293          418          24773.7         contract inside
-   294          419          24773.7         reflect
-   295          420          24773.7         reflect
-   296          421          24773.7         reflect
-   297          422          24773.7         reflect
-   298          424          24773.7         reflect
-   299          426          24773.7         contract outside
-   300          428          24773.7         reflect
-   301          430          24773.7         contract inside
-   302          432          24773.7         reflect
-   303          434          24773.7         reflect
-   304          435          24773.7         reflect
-   305          436          24773.7         reflect
-   306          437          24773.7         reflect
-   307          438          24773.7         reflect
-   308          440          24773.7         contract outside
-   309          442          24773.7         contract inside
-   310          443          24773.7         reflect
-   311          444          24773.7         reflect
-   312          445          24773.7         reflect
-   313          447          24773.7         reflect
-   314          448          24773.7         reflect
-   315          450          24773.7         contract inside
-   316          451          24773.7         reflect
-   317          452          24773.7         reflect
-   318          453          24773.7         reflect
-   319          454          24773.7         reflect
-   320          455          24773.7         reflect
-   321          457          24773.7         reflect
-   322          458          24773.7         reflect
-   323          460          24773.7         contract inside
-   324          461          24773.7         reflect
-   325          463          24773.7         contract inside
-   326          465          24773.7         expand
-   327          466          24773.7         reflect
-   328          468          24773.7         contract inside
-   329          469          24773.7         reflect
-   330          470          24773.7         reflect
-   331          471          24773.7         reflect
-   332          473          24773.7         contract inside
-   333          474          24773.7         reflect
-   334          475          24773.7         reflect
-   335          476          24773.7         reflect
-   336          478          24773.7         contract inside
-   337          479          24773.7         reflect
-   338          480          24773.7         reflect
-   339          481          24773.7         reflect
-   340          482          24773.7         reflect
-   341          483          24773.7         reflect
-   342          484          24773.7         reflect
-   343          485          24773.7         reflect
-   344          486          24773.7         reflect
-   345          487          24773.7         reflect
-   346          489          24773.7         reflect
-   347          490          24773.7         reflect
-   348          492          24773.7         reflect
-   349          493          24773.7         reflect
-   350          495          24773.7         reflect
-   351          497          24773.7         expand
-   352          498          24773.7         reflect
-   353          499          24773.7         reflect
-   354          500          24773.7         reflect
-   355          501          24773.7         reflect
-   356          502          24773.7         reflect
-   357          503          24773.7         reflect
-   358          504          24773.7         reflect
-   359          505          24773.7         reflect
-   360          507          24773.7         reflect
-   361          509          24773.7         expand
-   362          510          24773.7         reflect
-   363          511          24773.7         reflect
-   364          512          24773.7         reflect
-   365          513          24773.7         reflect
-   366          514          24773.7         reflect
-   367          516          24773.7         reflect
-   368          518          24773.7         expand
-   369          519          24773.7         reflect
-   370          521          24773.7         reflect
-   371          522          24773.7         reflect
-   372          524          24773.7         reflect
-   373          526          24773.6         expand
-   374          528          24773.6         reflect
-   375          529          24773.6         reflect
-   376          530          24773.6         reflect
-   377          531          24773.6         reflect
-   378          533          24773.6         reflect
-   379          534          24773.6         reflect
-   380          535          24773.6         reflect
-   381          536          24773.6         reflect
-   382          537          24773.6         reflect
-   383          539          24773.6         reflect
-   384          540          24773.6         reflect
-   385          541          24773.6         reflect
-   386          543          24773.6         reflect
-   387          544          24773.6         reflect
-   388          545          24773.6         reflect
-   389          547          24773.6         contract inside
-   390          548          24773.6         reflect
-   391          549          24773.6         reflect
-   392          550          24773.6         reflect
-   393          552          24773.6         contract inside
-   394          553          24773.6         reflect
-   395          555          24773.6         contract inside
-   396          556          24773.6         reflect
-   397          558          24773.6         reflect
-   398          559          24773.6         reflect
-   399          561          24773.6         reflect
-   400          563          24773.6         contract inside
-   401          564          24773.6         reflect
-   402          565          24773.6         reflect
-   403          567          24773.6         reflect
-   404          568          24773.6         reflect
-   405          570          24773.6         contract inside
-   406          571          24773.6         reflect
-   407          572          24773.6         reflect
-   408          573          24773.6         reflect
-   409          574          24773.6         reflect
-   410          575          24773.6         reflect
-   411          576          24773.6         reflect
-   412          578          24773.6         reflect
-   413          580          24773.6         reflect
-   414          581          24773.6         reflect
-   415          582          24773.6         reflect
-   416          583          24773.6         reflect
-   417          585          24773.6         expand
-   418          587          24773.6         contract inside
-   419          588          24773.6         reflect
-   420          589          24773.6         reflect
-   421          590          24773.6         reflect
-   422          591          24773.6         reflect
-   423          592          24773.6         reflect
-   424          594          24773.6         contract inside
-   425          595          24773.6         reflect
-   426          596          24773.6         reflect
-   427          597          24773.6         reflect
-   428          599          24773.6         reflect
-   429          600          24773.6         reflect
-   430          602          24773.6         contract outside
-   431          604          24773.6         reflect
-   432          606          24773.6         contract inside
-   433          607          24773.6         reflect
-   434          608          24773.6         reflect
-   435          609          24773.6         reflect
-   436          611          24773.6         contract inside
-   437          613          24773.6         reflect
-   438          614          24773.6         reflect
-   439          615          24773.6         reflect
-   440          616          24773.6         reflect
-   441          617          24773.6         reflect
-   442          618          24773.6         reflect
-   443          619          24773.6         reflect
-   444          620          24773.6         reflect
-   445          621          24773.6         reflect
-   446          622          24773.6         reflect
-   447          623          24773.6         reflect
-   448          625          24773.6         expand
-   449          626          24773.6         reflect
-   450          627          24773.6         reflect
-   451          628          24773.6         reflect
-   452          629          24773.6         reflect
-   453          630          24773.6         reflect
-   454          631          24773.6         reflect
-   455          633          24773.6         contract inside
-   456          634          24773.6         reflect
-   457          635          24773.6         reflect
-   458          637          24773.6         expand
-   459          639          24773.6         contract inside
-   460          640          24773.6         reflect
-   461          641          24773.6         reflect
-   462          642          24773.6         reflect
-   463          644          24773.6         expand
-   464          645          24773.6         reflect
-   465          646          24773.6         reflect
-   466          648          24773.6         expand
-   467          649          24773.6         reflect
-   468          650          24773.6         reflect
-   469          651          24773.6         reflect
-   470          652          24773.6         reflect
-   471          654          24773.6         expand
-   472          656          24773.6         reflect
-   473          657          24773.6         reflect
-   474          658          24773.6         reflect
-   475          659          24773.6         reflect
-   476          660          24773.6         reflect
-   477          661          24773.6         reflect
-   478          662          24773.6         reflect
-   479          663          24773.6         reflect
-   480          664          24773.6         reflect
-   481          665          24773.6         reflect
-   482          666          24773.6         reflect
-   483          667          24773.6         reflect
-   484          669          24773.6         contract outside
-   485          670          24773.6         reflect
-   486          671          24773.6         reflect
-   487          672          24773.6         reflect
-   488          673          24773.6         reflect
-   489          674          24773.6         reflect
-   490          676          24773.6         contract inside
-   491          678          24773.6         contract inside
-   492          679          24773.6         reflect
-   493          681          24773.6         contract inside
-   494          682          24773.6         reflect
-   495          683          24773.6         reflect
-   496          685          24773.6         contract inside
-   497          687          24773.6         contract inside
-   498          688          24773.6         reflect
-   499          689          24773.6         reflect
-   500          691          24773.6         contract inside
-   501          692          24773.6         reflect
-   502          694          24773.6         contract inside
-   503          696          24773.6         contract inside
-   504          698          24773.6         contract inside
-   505          700          24773.6         contract inside
-   506          702          24773.6         contract inside
-   507          717          24773.6         shrink
-   508          718          24773.6         reflect
-   509          720          24773.6         contract inside
-   510          735          24773.6         shrink
-   511          737          24773.6         contract outside
-   512          752          24773.6         shrink
-   513          753          24773.6         reflect
-   514          768          24773.6         shrink
-   515          770          24773.6         reflect
-   516          771          24773.6         reflect
-   517          772          24773.6         reflect
-   518          773          24773.6         reflect
-   519          774          24773.6         reflect
-   520          776          24773.6         contract inside
-   521          777          24773.6         reflect
-   522          778          24773.6         reflect
-   523          779          24773.6         reflect
-   524          794          24773.6         shrink
-   525          796          24773.6         contract outside
-   526          797          24773.6         reflect
-   527          798          24773.6         reflect
-   528          800          24773.6         contract inside
-   529          801          24773.6         reflect
-   530          816          24773.6         shrink
-   531          817          24773.6         reflect
-   532          818          24773.6         reflect
-   533          819          24773.6         reflect
-   534          820          24773.6         reflect
-   535          822          24773.6         contract inside
-   536          837          24773.6         shrink
-   537          839          24773.6         contract outside
-   538          840          24773.6         reflect
-   539          841          24773.6         reflect
-   540          843          24773.6         contract inside
-   541          844          24773.6         reflect
-   542          845          24773.6         reflect
  
 Optimization terminated:
  the current x satisfies the termination criteria using OPTIONS.TolX of 1.000000e-04 
@@ -822,11 +274,8 @@ Pipeline 'fittingPipelineExample' run successfully.
 <pre class="codeinput">cmd = SSIT.generateCommandLinePipeline(saveFile,<span class="string">'STL1_4state_pipe'</span>,<span class="keyword">...</span>
     Pipeline,pipelineArgs=pipelineArgs,saveFileOut=saveFile)
 </pre>
-<pre class="codeoutput">
-cmd =
-
-    '/Applications/MATLAB_R2025b.app/bin/matlab -nodisplay -nosplash -nodesktop -r "addpath(genpath('/Users/brianmunsky/Dropbox/GitHub/SSIT/src'));addpath('/Users/brianmunsky/Dropbox/GitHub/SSIT/tmpPropensityFunctions');SSIT('ExampleSaveFiles/generatedModel.mat','STL1_4state_pipe',[],'fittingPipelineExample',struct('maxIter',1000,'display','iter','makePlot',0,'nRounds',1),'ExampleSaveFiles/generatedModel.mat'); exit;" &gt; logFile.txt 2&gt;&amp;1 &lt; /dev/null &amp;'
-
+<pre class="codeoutput">cmd =
+    '/Applications/MATLAB_R2025b.app/bin/matlab -nodisplay -nosplash -nodesktop -r "addpath(genpath('/Users/munsky/Dropbox/GitHub/SSIT/src'));addpath('/Users/munsky/Dropbox/GitHub/SSIT/tmpPropensityFunctions');SSIT('ExampleSaveFiles/generatedModel.mat','STL1_4state_pipe',[],'fittingPipelineExample',struct('maxIter',1000,'display','final','makePlot',0),'ExampleSaveFiles/generatedModel.mat'); exit;" &gt; logFile.txt 2&gt;&amp;1 &lt; /dev/null &amp;'
 </pre>
 <h2 id="8">Run that command from matlab:</h2>
 <pre class="codeinput">system(cmd);
@@ -842,17 +291,11 @@ cmd = SSIT.generateCommandLinePipeline(saveFile,<span class="string">'STL1_4stat
     Pipeline,pipelineArgs=pipelineArgs,saveFileOut=saveFile, <span class="keyword">...</span>
     runOnCluster=true,runNow=true)
 </pre>
-<pre class="codeoutput">
-cmd =
-
-    'sbatch --cpus-per-task=1 --output=logFile.txt --error=err_logFile.txt --wrap="module load matlab-2022b; srun matlab -nodisplay -nosplash -nodesktop -r \"addpath(genpath('/Users/brianmunsky/Dropbox/GitHub/SSIT/src'));addpath('/Users/brianmunsky/Dropbox/GitHub/SSIT/tmpPropensityFunctions');SSIT('ExampleSaveFiles/generatedModel.mat','STL1_4state_pipe',[],'fittingPipelineExample',struct('maxIter',1000,'display','iter','makePlot',0,'nRounds',1),'ExampleSaveFiles/generatedModel.mat'); exit;\""'
-
+<pre class="codeoutput">cmd =
+    'sbatch --cpus-per-task=1 --output=logFile.txt --error=err_logFile.txt --wrap="module load matlab-2022b; srun matlab -nodisplay -nosplash -nodesktop -r \"addpath(genpath('/Users/munsky/Dropbox/GitHub/SSIT/src'));addpath('/Users/munsky/Dropbox/GitHub/SSIT/tmpPropensityFunctions');SSIT('ExampleSaveFiles/generatedModel.mat','STL1_4state_pipe',[],'fittingPipelineExample',struct('maxIter',1000,'display','final','makePlot',0),'ExampleSaveFiles/generatedModel.mat'); exit;\""'
 zsh:1: command not found: sbatch
-
 cmd =
-
-    'sbatch --cpus-per-task=1 --output=logFile.txt --error=err_logFile.txt --wrap="module load matlab-2022b; srun matlab -nodisplay -nosplash -nodesktop -r \"addpath(genpath('/Users/brianmunsky/Dropbox/GitHub/SSIT/src'));addpath('/Users/brianmunsky/Dropbox/GitHub/SSIT/tmpPropensityFunctions');SSIT('ExampleSaveFiles/generatedModel.mat','STL1_4state_pipe',[],'fittingPipelineExample',struct('maxIter',1000,'display','iter','makePlot',0,'nRounds',1),'ExampleSaveFiles/generatedModel.mat'); exit;\""'
-
+    'sbatch --cpus-per-task=1 --output=logFile.txt --error=err_logFile.txt --wrap="module load matlab-2022b; srun matlab -nodisplay -nosplash -nodesktop -r \"addpath(genpath('/Users/munsky/Dropbox/GitHub/SSIT/src'));addpath('/Users/munsky/Dropbox/GitHub/SSIT/tmpPropensityFunctions');SSIT('ExampleSaveFiles/generatedModel.mat','STL1_4state_pipe',[],'fittingPipelineExample',struct('maxIter',1000,'display','final','makePlot',0),'ExampleSaveFiles/generatedModel.mat'); exit;\""'
 </pre>
 <p class="footer">
 <br>
@@ -905,7 +348,7 @@ save(saveFile,"STL1_4state_pipe")
 % ("../src/exampleData/examplePipelines/fittingPipelineExample.m") 
 Pipeline = 'fittingPipelineExample';
 pipelineArgs.maxIter = 1000;
-pipelineArgs.display = 'iter';
+pipelineArgs.display = 'final';
 pipelineArgs.makePlot = false;
 
 SSIT(saveFile,'STL1_4state_pipe',[],Pipeline,pipelineArgs,saveFile);

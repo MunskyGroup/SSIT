@@ -9,7 +9,7 @@ To make changes, update the MATLAB code and republish this document.
 <title>example_SI_SBML</title>
 <meta name="generator" content="MATLAB 25.2">
 <link rel="schema.DC" href="http://purl.org/dc/elements/1.1/">
-<meta name="DC.date" content="2026-11-01">
+<meta name="DC.date" content="2026-12-02">
 <meta name="DC.source" content="example_SI_SBML.m">
 <style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
@@ -144,14 +144,11 @@ Reactions:
      w4: dr * mRNA
  
 Model Parameters:
-    {'kon' }    {[0.200000000000000]}
-    {'koff'}    {[0.200000000000000]}
-    {'kr'  }    {[               10]}
-    {'dr'  }    {[                5]}
-
-
+    {'kon' }    {[2.0000e-01]}
+    {'koff'}    {[2.0000e-01]}
+    {'kr'  }    {[        10]}
+    {'dr'  }    {[         5]}
 ans = 
-
   SSIT with properties:
 
                        parameters: {4&times;2 cell}
@@ -165,11 +162,12 @@ ans =
                       sensOptions: [1&times;1 struct]
                        ssaOptions: [1&times;1 struct]
                        pdoOptions: [1&times;1 struct]
+                       pgfOptions: [1&times;1 struct]
                    fittingOptions: [1&times;1 struct]
                  initialCondition: [3&times;1 double]
                      initialProbs: 1
                       initialTime: 0
-                            tSpan: [0 0.500000000000000 1 &hellip; ] (1&times;21 double)
+                            tSpan: [0 5.0000e-01 1 1.5000e+00 &hellip; ] (1&times;21 double)
                    solutionScheme: 'FSP'
                     odeIntegrator: 'ode23s'
                   solutionSchemes: {}
@@ -189,7 +187,6 @@ ans =
                          GUIProps: []
                    fspConstraints: [1&times;1 struct]
                    pars_container: [4&times;1 containers.Map]
-
 </pre>
 <h2 id="4">Ex(1): Export the Bursting Gene model to an SBML file</h2>
 <pre class="codeinput">
@@ -252,11 +249,10 @@ Reactions:
      w4: dr*mRNA
  
 Model Parameters:
-    {'kon' }    {[0.200000000000000]}
-    {'koff'}    {[0.200000000000000]}
-    {'kr'  }    {[               10]}
-    {'dr'  }    {[                5]}
-
+    {'kon' }    {[2.0000e-01]}
+    {'koff'}    {[2.0000e-01]}
+    {'kr'  }    {[        10]}
+    {'dr'  }    {[         5]}
 Species:
      offGene; IC = 1;  discrete stochastic
      onGene; IC = 0;  discrete stochastic
@@ -277,14 +273,11 @@ Reactions:
      w4: dr*mRNA
  
 Model Parameters:
-    {'kon' }    {[0.200000000000000]}
-    {'koff'}    {[0.200000000000000]}
-    {'kr'  }    {[               10]}
-    {'dr'  }    {[                5]}
-
-
+    {'kon' }    {[2.0000e-01]}
+    {'koff'}    {[2.0000e-01]}
+    {'kr'  }    {[        10]}
+    {'dr'  }    {[         5]}
 ans = 
-
   SSIT with properties:
 
                        parameters: {4&times;2 cell}
@@ -298,11 +291,12 @@ ans =
                       sensOptions: [1&times;1 struct]
                        ssaOptions: [1&times;1 struct]
                        pdoOptions: [1&times;1 struct]
+                       pgfOptions: [1&times;1 struct]
                    fittingOptions: [1&times;1 struct]
                  initialCondition: [3&times;1 double]
                      initialProbs: 1
                       initialTime: 0
-                            tSpan: [0 0.500000000000000 1 &hellip; ] (1&times;21 double)
+                            tSpan: [0 5.0000e-01 1 1.5000e+00 &hellip; ] (1&times;21 double)
                    solutionScheme: 'FSP'
                     odeIntegrator: 'ode23s'
                   solutionSchemes: {}
@@ -322,7 +316,6 @@ ans =
                          GUIProps: []
                    fspConstraints: [1&times;1 struct]
                    pars_container: [4&times;1 containers.Map]
-
 </pre>
 <img vspace="5" hspace="5" src="example_SI_SBML_01.png" alt=""> <h2 id="6">Ex(3): Load a model from the SBML test suite</h2>
 <pre class="codeinput">
@@ -354,10 +347,9 @@ Reactions:
      w2: k2*(S3/Volume)*Volume
  
 Model Parameters:
-    {'k1'    }    {[3.500000000000000]}
-    {'k2'    }    {[1.500000000000000]}
-    {'Volume'}    {[           500000]}
-
+    {'k1'    }    {[3.5000e+00]}
+    {'k2'    }    {[1.5000e+00]}
+    {'Volume'}    {[    500000]}
 Species:
      S1; IC = 50;  discrete stochastic
      S2; IC = 100;  discrete stochastic
@@ -372,10 +364,9 @@ Reactions:
      w2: k2*(S3/Volume)*Volume
  
 Model Parameters:
-    {'k1'    }    {[3.500000000000000]}
-    {'k2'    }    {[1.500000000000000]}
-    {'Volume'}    {[           500000]}
-
+    {'k1'    }    {[3.5000e+00]}
+    {'k2'    }    {[1.5000e+00]}
+    {'Volume'}    {[    500000]}
 </pre>
 <img vspace="5" hspace="5" src="example_SI_SBML_02.png" alt=""> <p class="footer">
 <br>

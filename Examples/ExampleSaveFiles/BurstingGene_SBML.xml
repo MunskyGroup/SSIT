@@ -5,80 +5,80 @@
       <Version Major="25" Minor="2" Point="0"/>
     </SimBiology>
   </annotation>
-  <model id="mw7dbb679b_df8b_47f3_8e80_29e6cd670f3d" name="simpleModel">
+  <model id="mwcb9b380d_7e12_43e7_b91f_c54155f6edd3" name="simpleModel">
     <listOfCompartments>
-      <compartment id="mw09a4b923_31f8_48ef_bcf3_47c672b23b08" name="unnamed" size="1" constant="true"/>
+      <compartment id="mwee5453bd_b1ac_43cd_aeb5_0297ac71e3d4" name="unnamed" size="1" constant="true"/>
     </listOfCompartments>
     <listOfSpecies>
-      <species id="mwa1b8b4b2_8e91_4617_bf9d_09dde57eefc7" name="offGene" compartment="mw09a4b923_31f8_48ef_bcf3_47c672b23b08" initialConcentration="1" boundaryCondition="false" constant="false"/>
-      <species id="mw2216a804_4e3c_40cb_8273_f12fe6134bda" name="onGene" compartment="mw09a4b923_31f8_48ef_bcf3_47c672b23b08" initialConcentration="0" boundaryCondition="false" constant="false"/>
-      <species id="mwa43c83d6_c510_4527_8ba9_030743b0c378" name="mRNA" compartment="mw09a4b923_31f8_48ef_bcf3_47c672b23b08" initialConcentration="0" boundaryCondition="false" constant="false"/>
+      <species id="mwc4b15f7f_f1d0_47aa_bce3_d2e48e7592d6" name="offGene" compartment="mwee5453bd_b1ac_43cd_aeb5_0297ac71e3d4" initialConcentration="1" boundaryCondition="false" constant="false"/>
+      <species id="mw7867b6eb_80b9_4a37_87b2_0eba2da88a48" name="onGene" compartment="mwee5453bd_b1ac_43cd_aeb5_0297ac71e3d4" initialConcentration="0" boundaryCondition="false" constant="false"/>
+      <species id="mw3e250416_2be2_4973_b219_b2741a763ba0" name="mRNA" compartment="mwee5453bd_b1ac_43cd_aeb5_0297ac71e3d4" initialConcentration="0" boundaryCondition="false" constant="false"/>
     </listOfSpecies>
     <listOfParameters>
-      <parameter id="mw17504e01_7280_4304_941c_c198f1d959df" name="kon" value="0.2" constant="true"/>
-      <parameter id="mwdd0926b4_b59e_45d2_98f5_f040ee1d309a" name="koff" value="0.2" constant="true"/>
-      <parameter id="mw9da47d3d_e4d4_4986_b9da_9d9560170962" name="kr" value="10" constant="true"/>
-      <parameter id="mw94ef1a67_ec39_42e3_b7a0_9b1e34ffbe66" name="dr" value="5" constant="true"/>
+      <parameter id="mw739b1eec_99f8_4895_a588_b9ec2acfe814" name="kon" value="0.2" constant="true"/>
+      <parameter id="mwe43fda8f_b0f3_43a0_9f49_7106f6f6c943" name="koff" value="0.2" constant="true"/>
+      <parameter id="mw68fcb7c9_f128_4567_950f_b2b926521596" name="kr" value="10" constant="true"/>
+      <parameter id="mw044896d7_cafe_4a3b_9767_e35bfa1a641a" name="dr" value="5" constant="true"/>
     </listOfParameters>
     <listOfReactions>
-      <reaction id="mwcbbfaecd_3d40_4611_af02_8fa6fa71d45c" name="Reaction_1" reversible="false">
+      <reaction id="mw7680f028_9249_4dec_97fd_09c5cefcba93" name="Reaction_1" reversible="false">
         <listOfReactants>
-          <speciesReference species="mwa1b8b4b2_8e91_4617_bf9d_09dde57eefc7" stoichiometry="1"/>
+          <speciesReference species="mwc4b15f7f_f1d0_47aa_bce3_d2e48e7592d6" stoichiometry="1"/>
         </listOfReactants>
         <listOfProducts>
-          <speciesReference species="mw2216a804_4e3c_40cb_8273_f12fe6134bda" stoichiometry="1"/>
+          <speciesReference species="mw7867b6eb_80b9_4a37_87b2_0eba2da88a48" stoichiometry="1"/>
         </listOfProducts>
         <kineticLaw>
           <math xmlns="http://www.w3.org/1998/Math/MathML">
             <apply>
               <times/>
-              <ci> mw17504e01_7280_4304_941c_c198f1d959df </ci>
-              <ci> mwa1b8b4b2_8e91_4617_bf9d_09dde57eefc7 </ci>
+              <ci> mw739b1eec_99f8_4895_a588_b9ec2acfe814 </ci>
+              <ci> mwc4b15f7f_f1d0_47aa_bce3_d2e48e7592d6 </ci>
             </apply>
           </math>
         </kineticLaw>
       </reaction>
-      <reaction id="mw2220c7c0_3720_4905_bde9_6fc2eb62c671" name="Reaction_2" reversible="false">
+      <reaction id="mwb24ee4d3_c816_4f0c_8951_c06bbf43c2fa" name="Reaction_2" reversible="false">
         <listOfReactants>
-          <speciesReference species="mw2216a804_4e3c_40cb_8273_f12fe6134bda" stoichiometry="1"/>
+          <speciesReference species="mw7867b6eb_80b9_4a37_87b2_0eba2da88a48" stoichiometry="1"/>
         </listOfReactants>
         <listOfProducts>
-          <speciesReference species="mwa1b8b4b2_8e91_4617_bf9d_09dde57eefc7" stoichiometry="1"/>
+          <speciesReference species="mwc4b15f7f_f1d0_47aa_bce3_d2e48e7592d6" stoichiometry="1"/>
         </listOfProducts>
         <kineticLaw>
           <math xmlns="http://www.w3.org/1998/Math/MathML">
             <apply>
               <times/>
-              <ci> mwdd0926b4_b59e_45d2_98f5_f040ee1d309a </ci>
-              <ci> mw2216a804_4e3c_40cb_8273_f12fe6134bda </ci>
+              <ci> mwe43fda8f_b0f3_43a0_9f49_7106f6f6c943 </ci>
+              <ci> mw7867b6eb_80b9_4a37_87b2_0eba2da88a48 </ci>
             </apply>
           </math>
         </kineticLaw>
       </reaction>
-      <reaction id="mw5bc16193_c141_48d1_9b3f_bd71df810260" name="Reaction_3" reversible="false">
+      <reaction id="mw06411b35_c789_458a_aa72_a7e855f20dfd" name="Reaction_3" reversible="false">
         <listOfProducts>
-          <speciesReference species="mwa43c83d6_c510_4527_8ba9_030743b0c378" stoichiometry="1"/>
+          <speciesReference species="mw3e250416_2be2_4973_b219_b2741a763ba0" stoichiometry="1"/>
         </listOfProducts>
         <kineticLaw>
           <math xmlns="http://www.w3.org/1998/Math/MathML">
             <apply>
               <times/>
-              <ci> mw9da47d3d_e4d4_4986_b9da_9d9560170962 </ci>
-              <ci> mw2216a804_4e3c_40cb_8273_f12fe6134bda </ci>
+              <ci> mw68fcb7c9_f128_4567_950f_b2b926521596 </ci>
+              <ci> mw7867b6eb_80b9_4a37_87b2_0eba2da88a48 </ci>
             </apply>
           </math>
         </kineticLaw>
       </reaction>
-      <reaction id="mwa1f28af6_a03f_4d5c_bca8_4f3dfa6be68b" name="Reaction_4" reversible="false">
+      <reaction id="mwa4c8dbea_0acd_45d4_bec7_5dee0d19a523" name="Reaction_4" reversible="false">
         <listOfReactants>
-          <speciesReference species="mwa43c83d6_c510_4527_8ba9_030743b0c378" stoichiometry="1"/>
+          <speciesReference species="mw3e250416_2be2_4973_b219_b2741a763ba0" stoichiometry="1"/>
         </listOfReactants>
         <kineticLaw>
           <math xmlns="http://www.w3.org/1998/Math/MathML">
             <apply>
               <times/>
-              <ci> mw94ef1a67_ec39_42e3_b7a0_9b1e34ffbe66 </ci>
-              <ci> mwa43c83d6_c510_4527_8ba9_030743b0c378 </ci>
+              <ci> mw044896d7_cafe_4a3b_9767_e35bfa1a641a </ci>
+              <ci> mw3e250416_2be2_4973_b219_b2741a763ba0 </ci>
             </apply>
           </math>
         </kineticLaw>
