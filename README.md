@@ -528,12 +528,14 @@ For more general insight on the use of quantitative models in biology, please re
 
 
 
+
 <!-- TRAFFIC_STATS_START -->
-Total Clones: **16692**  
-Unique Cloners: **7079**  
-Total Views: **1926**  
-Unique Visitors: **533**
+Total Clones: **16706**  
+Unique Cloners: **7087**  
+Total Views: **1927**  
+Unique Visitors: **534**
 <!-- TRAFFIC_STATS_END -->
+
 
 
 
